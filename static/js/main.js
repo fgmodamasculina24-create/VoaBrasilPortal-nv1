@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeShareButtons();
     initializeFormValidation();
     initializeFlashMessages();
-    initializeFooterFunctionality();
 });
 
 // Header functionality
@@ -365,36 +364,6 @@ document.addEventListener('keydown', function(e) {
 // Print functionality
 function printPage() {
     window.print();
-}
-
-// Footer functionality
-function initializeFooterFunctionality() {
-    // Footer expand buttons
-    const footerExpandButtons = document.querySelectorAll('.footer-expand-btn');
-    footerExpandButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // In a real implementation, this would expand subsections
-            alert('Seção será expandida em breve.');
-        });
-    });
-
-    // Cookie settings button
-    const cookieSettingsBtn = document.getElementById('cookie-settings');
-    if (cookieSettingsBtn) {
-        cookieSettingsBtn.addEventListener('click', function() {
-            alert('Configurações de cookies serão implementadas em breve.');
-        });
-    }
-
-    // Social media links
-    const socialLinks = document.querySelectorAll('.social-link');
-    socialLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const platform = this.getAttribute('aria-label');
-            alert(`Redirecionamento para ${platform} será implementado em breve.`);
-        });
-    });
 }
 
 // Export functions for global use
