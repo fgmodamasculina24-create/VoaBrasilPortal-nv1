@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verificar Dados - gov.br</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.dsgovserprodesign.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🇧🇷</text></svg>">
+    <style>
+        body {
+            font-family: 'rawline', sans-serif;
+        }
+        .gov-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        html, body {
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Header styling */
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header img {
+            height: 32px;
+        }
+        
+        #acessibilidade {
+            display: flex;
+            gap: 24px;
+        }
+        
+        #acessibilidade span {
+            display: flex;
+            align-items: center;
+        }
+        
+        #acessibilidade a {
+            color: #2563eb;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+        }
+        
+        #acessibilidade a:hover {
+            color: #1d4ed8;
+        }
+        
+        #acessibilidade i {
+            font-size: 16px;
+        }
+
+        .verification-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .verification-option:hover {
+            background-color: #f3f4f6;
+            border-color: #1451B4;
+        }
+
+        .verification-option.selected {
+            background-color: #eff6ff;
+            border-color: #1451B4;
+            border-width: 2px;
+        }
+
+        .continue-btn {
+            background-color: #1451B4;
+        }
+
+        .continue-btn:hover {
+            background-color: #0f3d8c;
+        }
+
+        .continue-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header>
+        <a href="https://www.gov.br"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Logomarca GovBR"></a>
+        <div id="acessibilidade">
+            <span>
+                <a href="#" onclick="contrastScript().toggleContrast(event)"><i class="fas fa-adjust"></i></a>
+            </span>
+            <span>
+                <a href="//www.vlibras.gov.br" target="_BLANK"><i class="fas fa-deaf"></i></a>
+            </span>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="bg-gray-50 py-6">
+        <div class="max-w-md mx-auto px-4">
+            <div class="bg-white rounded shadow-sm border border-gray-200 p-6">
+                
+                <!-- Etapa 1: Verificação do Nome -->
+                <div id="step1" class="verification-step">
+                    <h1 class="text-lg font-semibold text-gray-800 mb-6">Qual é seu nome completo?</h1>
+                    <p class="text-gray-600 mb-6 text-sm">Selecione seu nome completo para continuar:</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="name" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="name" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm name-option"></span>
+                            </div>
+                        </div>
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="name" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="name" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm name-option"></span>
+                            </div>
+                        </div>
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="name" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="name" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm name-option"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="continue-step1" class="w-full continue-btn text-white font-normal py-3 px-4 rounded-full text-sm transition-colors focus:outline-none disabled:opacity-50" disabled>
+                        CONTINUAR
+                    </button>
+                </div>
+
+                <!-- Etapa 2: Verificação da Data de Nascimento -->
+                <div id="step2" class="verification-step hidden">
+                    <h1 class="text-lg font-semibold text-gray-800 mb-6">Qual é sua data de nascimento?</h1>
+                    <p class="text-gray-600 mb-6 text-sm">Selecione sua data de nascimento para continuar:</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="birthdate" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="birthdate" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm birthdate-option"></span>
+                            </div>
+                        </div>
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="birthdate" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="birthdate" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm birthdate-option"></span>
+                            </div>
+                        </div>
+                        <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="birthdate" data-value="">
+                            <div class="flex items-center">
+                                <input type="radio" name="birthdate" class="mr-3 text-blue-600">
+                                <span class="text-gray-800 text-sm birthdate-option"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="continue-step2" class="w-full continue-btn text-white font-normal py-3 px-4 rounded-full text-sm transition-colors focus:outline-none disabled:opacity-50" disabled>
+                        CONTINUAR
+                    </button>
+                </div>
+
+                <!-- Verificação Concluída -->
+                <div id="verification-success" class="verification-step hidden text-center">
+                    <div class="mb-6">
+                        <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                        <h1 class="text-lg font-semibold text-gray-800 mb-2">Verificação concluída!</h1>
+                        <p class="text-gray-600 text-sm">Seus dados foram verificados com sucesso.</p>
+                    </div>
+                    
+                    <button onclick="window.location.href='/'" class="w-full continue-btn text-white font-normal py-3 px-4 rounded-full text-sm transition-colors focus:outline-none">
+                        ACESSAR SISTEMA
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let userData = null;
+            let selectedName = null;
+            let selectedBirthdate = null;
+
+            // Recuperar dados do usuário do localStorage
+            try {
+                const storedData = localStorage.getItem('userData');
+                if (storedData) {
+                    userData = JSON.parse(storedData);
+                    console.log('User data loaded:', userData);
+                    initializeVerification();
+                } else {
+                    // Se não há dados, redirecionar para login
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                window.location.href = '/login';
+            }
+
+            function initializeVerification() {
+                if (!userData || !userData.DADOS) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                generateNameOptions();
+                generateBirthdateOptions();
+                setupEventListeners();
+            }
+
+            function generateNameOptions() {
+                const realName = formatName(userData.DADOS.nome);
+                const nameOptions = document.querySelectorAll('.name-option');
+                
+                // Gerar nomes falsos baseados no nome real
+                const fakeNames = generateFakeNames(realName);
+                
+                // Misturar opções (nome real + 2 falsos)
+                const allNames = [realName, ...fakeNames];
+                shuffleArray(allNames);
+                
+                nameOptions.forEach((option, index) => {
+                    option.textContent = allNames[index];
+                    option.parentElement.parentElement.setAttribute('data-value', allNames[index]);
+                    
+                    // Marcar qual é a opção correta
+                    if (allNames[index] === realName) {
+                        option.parentElement.parentElement.setAttribute('data-correct', 'true');
+                    }
+                });
+            }
+
+            function generateBirthdateOptions() {
+                const realBirthdate = userData.DADOS.data_nascimento;
+                const realDate = new Date(realBirthdate);
+                const birthdateOptions = document.querySelectorAll('.birthdate-option');
+                
+                // Gerar datas falsas próximas à real
+                const fakeDates = generateFakeBirthdates(realDate);
+                
+                // Misturar opções (data real + 2 falsas)
+                const allDates = [realDate, ...fakeDates];
+                shuffleArray(allDates);
+                
+                birthdateOptions.forEach((option, index) => {
+                    const formattedDate = formatBrazilianDate(allDates[index]);
+                    option.textContent = formattedDate;
+                    option.parentElement.parentElement.setAttribute('data-value', formattedDate);
+                    
+                    // Marcar qual é a opção correta
+                    if (allDates[index].getTime() === realDate.getTime()) {
+                        option.parentElement.parentElement.setAttribute('data-correct', 'true');
+                    }
+                });
+            }
+
+            function formatName(name) {
+                return name.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+            }
+
+            function generateFakeNames(realName) {
+                const firstNames = ['Ana', 'Maria', 'José', 'João', 'Pedro', 'Carlos', 'Paulo', 'Francisco', 'Lucas', 'Rafael'];
+                const lastNames = ['Silva', 'Santos', 'Oliveira', 'Souza', 'Rodrigues', 'Ferreira', 'Alves', 'Pereira', 'Lima', 'Gomes'];
+                
+                const nameParts = realName.split(' ');
+                const fakeNames = [];
+                
+                for (let i = 0; i < 2; i++) {
+                    let fakeName = '';
+                    
+                    // Manter alguns elementos do nome real para ser plausível
+                    if (Math.random() > 0.5 && nameParts.length > 1) {
+                        // Manter um dos nomes
+                        const keepIndex = Math.floor(Math.random() * nameParts.length);
+                        fakeName = nameParts[keepIndex] + ' ';
+                        
+                        // Adicionar nomes aleatórios
+                        const randomFirst = firstNames[Math.floor(Math.random() * firstNames.length)];
+                        const randomLast = lastNames[Math.floor(Math.random() * lastNames.length)];
+                        
+                        if (keepIndex === 0) {
+                            fakeName += randomLast;
+                        } else {
+                            fakeName = randomFirst + ' ' + fakeName.trim();
+                        }
+                    } else {
+                        // Nome completamente aleatório
+                        const randomFirst = firstNames[Math.floor(Math.random() * firstNames.length)];
+                        const randomLast = lastNames[Math.floor(Math.random() * lastNames.length)];
+                        fakeName = randomFirst + ' ' + randomLast;
+                    }
+                    
+                    fakeNames.push(fakeName);
+                }
+                
+                return fakeNames;
+            }
+
+            function generateFakeBirthdates(realDate) {
+                const fakeDates = [];
+                
+                for (let i = 0; i < 2; i++) {
+                    const fakeDate = new Date(realDate);
+                    
+                    // Alterar ano (±1-3 anos)
+                    const yearOffset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1);
+                    fakeDate.setFullYear(fakeDate.getFullYear() + yearOffset);
+                    
+                    // Às vezes alterar mês também
+                    if (Math.random() > 0.7) {
+                        const monthOffset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 2) + 1);
+                        fakeDate.setMonth(fakeDate.getMonth() + monthOffset);
+                    }
+                    
+                    // Às vezes alterar dia
+                    if (Math.random() > 0.8) {
+                        const dayOffset = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 10) + 1);
+                        fakeDate.setDate(fakeDate.getDate() + dayOffset);
+                    }
+                    
+                    fakeDates.push(fakeDate);
+                }
+                
+                return fakeDates;
+            }
+
+            function formatBrazilianDate(date) {
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            function setupEventListeners() {
+                // Event listeners para seleção de nome
+                document.querySelectorAll('[data-type="name"]').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove seleção anterior
+                        document.querySelectorAll('[data-type="name"]').forEach(opt => {
+                            opt.classList.remove('selected');
+                            opt.querySelector('input').checked = false;
+                        });
+                        
+                        // Adiciona seleção atual
+                        this.classList.add('selected');
+                        this.querySelector('input').checked = true;
+                        selectedName = this.getAttribute('data-value');
+                        
+                        // Habilita botão continue
+                        document.getElementById('continue-step1').disabled = false;
+                    });
+                });
+
+                // Event listeners para seleção de data
+                document.querySelectorAll('[data-type="birthdate"]').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove seleção anterior
+                        document.querySelectorAll('[data-type="birthdate"]').forEach(opt => {
+                            opt.classList.remove('selected');
+                            opt.querySelector('input').checked = false;
+                        });
+                        
+                        // Adiciona seleção atual
+                        this.classList.add('selected');
+                        this.querySelector('input').checked = true;
+                        selectedBirthdate = this.getAttribute('data-value');
+                        
+                        // Habilita botão continue
+                        document.getElementById('continue-step2').disabled = false;
+                    });
+                });
+
+                // Botão continuar etapa 1
+                document.getElementById('continue-step1').addEventListener('click', function() {
+                    // Verificar se a opção selecionada está correta
+                    const selectedOption = document.querySelector('[data-type="name"].selected');
+                    if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                        // Prosseguir para etapa 2
+                        document.getElementById('step1').classList.add('hidden');
+                        document.getElementById('step2').classList.remove('hidden');
+                    } else {
+                        alert('Nome incorreto. Tente novamente.');
+                        // Reset selections
+                        document.querySelectorAll('[data-type="name"]').forEach(opt => {
+                            opt.classList.remove('selected');
+                            opt.querySelector('input').checked = false;
+                        });
+                        document.getElementById('continue-step1').disabled = true;
+                    }
+                });
+
+                // Botão continuar etapa 2
+                document.getElementById('continue-step2').addEventListener('click', function() {
+                    // Verificar se a opção selecionada está correta
+                    const selectedOption = document.querySelector('[data-type="birthdate"].selected');
+                    if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                        // Verificação concluída
+                        document.getElementById('step2').classList.add('hidden');
+                        document.getElementById('verification-success').classList.remove('hidden');
+                        
+                        // Limpar dados temporários
+                        localStorage.removeItem('userData');
+                    } else {
+                        alert('Data de nascimento incorreta. Tente novamente.');
+                        // Reset selections
+                        document.querySelectorAll('[data-type="birthdate"]').forEach(opt => {
+                            opt.classList.remove('selected');
+                            opt.querySelector('input').checked = false;
+                        });
+                        document.getElementById('continue-step2').disabled = true;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
