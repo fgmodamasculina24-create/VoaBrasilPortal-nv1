@@ -7,7 +7,7 @@
     
     <!-- External CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://fonts.cdnfonts.com/css/rawline" rel="stylesheet">
     
     <!-- Custom CSS -->
@@ -50,7 +50,7 @@
                 <button class="header-btn" id="apps-btn" aria-label="Aplicativos">
                     <i class="fas fa-th mx-2" style="color: #1451B4;"></i>
                 </button>
-                <a href="{{ url_for('login') }}" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
+                <a href="#" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
                     <i class="fas fa-user mr-2"></i>
                     <span id="user-menu-text">Entrar</span>
                 </a>
@@ -100,7 +100,7 @@
                     <i class="fas fa-home"></i>
                 </a>
                 <span class="mx-1 text-gray-600">></span>
-                <a href="{{ url_for('lista_programas') }}" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <a href="#" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
                 <span class="mx-1 text-gray-600">></span>
                 <span class="text-gray-800 text-xs font-medium">{% block breadcrumb_title %}Programa Voa Brasil{% endblock %}</span>
             </div>

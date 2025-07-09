@@ -45,15 +45,25 @@
 
         <p class="mb-4 text-gray-800">Na primeira fase do programa, serão disponibilizadas <strong>25.000 vagas</strong> em diversas funções aeroportuárias, atendendo <strong>todos os 27 estados</strong> do país. As vagas incluem posições em atendimento ao cliente, operações de solo, segurança aeroportuária e manutenção de aeronaves.</p>
 
-        <!-- Botão de Cadastro -->
+        <!-- Informações de Contato -->
         <div class="text-center my-6">
-            <a href="{{ url_for('cadastro') }}" class="inline-block">
-                <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full animate-pulse">
-                    <i class="fas fa-plane mr-2"></i>
-                    FAZER CADASTRO
-                    <i class="fas fa-arrow-right ml-2"></i>
-                </button>
-            </a>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h4 class="text-lg font-semibold text-blue-800 mb-4">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Informações do Programa
+                </h4>
+                <p class="text-blue-700 mb-4">Para mais informações sobre o Programa Voa Brasil, entre em contato com o Ministério dos Transportes.</p>
+                <div class="flex justify-center gap-4">
+                    <a href="tel:0800-123-4567" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg">
+                        <i class="fas fa-phone mr-2"></i>
+                        0800-123-4567
+                    </a>
+                    <a href="mailto:voabrasil@transportes.gov.br" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg">
+                        <i class="fas fa-envelope mr-2"></i>
+                        Email
+                    </a>
+                </div>
+            </div>
         </div>
 
         <p class="mb-6 text-gray-800">O programa mantém o compromisso de democratizar o acesso ao setor aeroportuário, com processos seletivos em todas as regiões do país. As seleções acontecerão em duas etapas — <strong>prova objetiva prevista para 15 de Setembro</strong> e <strong>avaliação prática para 3 de Outubro</strong>, esta última apenas para os candidatos aprovados na primeira etapa.</p>
@@ -181,14 +191,25 @@
             </ul>
         </div>
 
-        <!-- Botão de Cadastro Final -->
+        <!-- Informações Adicionais -->
         <div class="text-center my-8">
-            <a href="{{ url_for('cadastro') }}" class="inline-block">
-                <button class="bg-green-600 hover:bg-green-700 text-white font-medium py-4 px-8 rounded-lg text-lg">
-                    <i class="fas fa-paper-plane mr-2"></i>
-                    INSCREVA-SE AGORA
-                </button>
-            </a>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                <h4 class="text-lg font-semibold text-green-800 mb-4">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Acompanhe as Atualizações
+                </h4>
+                <p class="text-green-700 mb-4">Mantenha-se informado sobre as novidades do programa através dos canais oficiais do governo.</p>
+                <div class="flex justify-center gap-4">
+                    <a href="https://www.gov.br" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg">
+                        <i class="fas fa-external-link-alt mr-2"></i>
+                        Portal Gov.br
+                    </a>
+                    <a href="#" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg">
+                        <i class="fas fa-newspaper mr-2"></i>
+                        Notícias
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
