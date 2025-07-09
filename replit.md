@@ -103,5 +103,13 @@ Footer: Use exact gov.br footer template with dark blue background (#0a1f44).
 - **Port**: Default port 5000
 - **WSGI**: Ready for production WSGI server deployment
 - **Static Files**: Served through Flask in development, should use CDN in production
+- **Database**: PostgreSQL database configured and connected via DATABASE_URL
+
+## Recent Changes (July 2025)
+- **Database Integration**: Added PostgreSQL database support with proper connection configuration
+- **User Management**: Implemented automatic default user creation for application submissions
+- **Footer Update**: Replaced standard footer with official gov.br template using dark blue background (#0a1f44)
+- **Font Configuration**: Applied "rawline", "Helvetica", "Arial", sans-serif font family across entire project
+- **Footer Functionality**: Added JavaScript interactions for footer expand buttons, cookie settings, and social media links
 
 The application follows Brazilian government web standards with proper accessibility considerations and official branding guidelines.
