@@ -50,9 +50,20 @@ def cadastro():
                 flash('Data de nascimento inválida.', 'error')
                 return render_template('cadastro.html')
             
+            # Create a default user if none exists
+            default_user = User.query.first()
+            if not default_user:
+                default_user = User(
+                    username='sistema',
+                    email='sistema@gov.br',
+                    full_name='Sistema Voa Brasil'
+                )
+                db.session.add(default_user)
+                db.session.flush()  # Get the ID without committing
+            
             # Create new application
             new_application = Application(
-                user_id=1,  # Default user for now
+                user_id=default_user.id,
                 full_name=full_name,
                 email=email,
                 phone=phone,
