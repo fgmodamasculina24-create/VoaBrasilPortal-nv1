@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Programa Voa Brasil - gov.br{% endblock %}</title>
+    
+    <!-- External CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/rawline" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    
+    <!-- SEO and Meta Tags -->
+    <meta name="description" content="{% block description %}Programa Nacional de Transporte Aéreo Social - Governo Federal{% endblock %}">
+    <meta name="keywords" content="voa brasil, governo federal, transporte aéreo, vagas públicas, programa social">
+    <meta name="author" content="Governo Federal do Brasil">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}Programa Voa Brasil - gov.br{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Programa Nacional de Transporte Aéreo Social do Governo Federal{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇧🇷</text></svg>">
+    
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="header-govbr">
+        <div class="flex justify-between items-center px-4 py-3">
+            <div class="flex items-center">
+                <a href="{{ url_for('index') }}" class="gov-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="gov.br" class="h-8">
+                </a>
+            </div>
+            <div class="flex items-center">
+                <button class="header-btn" id="menu-btn" aria-label="Menu">
+                    <i class="fas fa-ellipsis-v mx-2" style="color: #1451B4;"></i>
+                </button>
+                <div class="w-px h-6 bg-gray-400 mx-2"></div>
+                <button class="header-btn" id="accessibility-btn" aria-label="Acessibilidade">
+                    <i class="fas fa-palette mx-2" style="color: #1451B4;"></i>
+                </button>
+                <i class="fas fa-adjust mx-2" style="color: #1451B4;" aria-hidden="true"></i>
+                <button class="header-btn" id="apps-btn" aria-label="Aplicativos">
+                    <i class="fas fa-th mx-2" style="color: #1451B4;"></i>
+                </button>
+                <a href="{{ url_for('login') }}" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
+                    <i class="fas fa-user mr-2"></i>
+                    <span id="user-menu-text">Entrar</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Title Bar -->
+        <div class="flex justify-between items-center px-4 py-2 border-b border-gray-300">
+            <div class="flex items-center">
+                <button class="header-btn" id="sidebar-toggle" aria-label="Menu lateral">
+                    <i class="fas fa-bars mr-3" style="color: #1451B4;"></i>
+                </button>
+                <span class="text-gray-800 text-sm font-medium">Ministério dos Transportes</span>
+            </div>
+            <div class="flex items-center">
+                <button class="header-btn" id="voice-search-btn" aria-label="Busca por voz">
+                    <i class="fas fa-microphone mx-1" style="color: #1451B4;"></i>
+                </button>
+                <button class="header-btn" id="search-toggle-btn" aria-label="Pesquisar">
+                    <i class="fas fa-search mx-1" style="color: #1451B4;"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar (hidden by default) -->
+        <div id="search-bar" class="hidden bg-white border-b border-gray-300 px-4 py-3">
+            <div class="flex items-center max-w-md mx-auto">
+                <div class="relative flex-1">
+                    <input type="text" 
+                           id="header-search-input" 
+                           placeholder="Buscar programas, vagas, ministérios..." 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200">
+                    <button id="header-search-btn" class="absolute right-2 top-2 text-blue-600 hover:text-blue-800">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button id="search-close-btn" class="ml-3 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav flex items-center px-4 py-3 text-sm" aria-label="Navegação estrutural">
+            <div class="flex flex-wrap items-center gap-1">
+                <a href="{{ url_for('index') }}" class="text-blue-700 hover:text-blue-800">
+                    <i class="fas fa-home"></i>
+                </a>
+                <span class="mx-1 text-gray-600">></span>
+                <a href="{{ url_for('lista_programas') }}" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <span class="mx-1 text-gray-600">></span>
+                <span class="text-gray-800 text-xs font-medium">{% block breadcrumb_title %}Programa Voa Brasil{% endblock %}</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} px-4 py-3 mx-4 my-2 rounded-lg 
+                         {% if category == 'error' %}bg-red-100 border-red-400 text-red-700{% else %}bg-green-100 border-green-400 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t border-gray-300 mt-12 py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Governo Federal</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Presidência da República</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Ministério dos Transportes</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Portal gov.br</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Serviços</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Programas Governamentais</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Concursos Públicos</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Transparência</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Contato</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Ouvidoria</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Fale Conosco</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Acessibilidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 mt-8 pt-6 text-center text-sm text-gray-600">
+                <p>&copy; 2025 Governo Federal do Brasil. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

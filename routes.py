@@ -1,0 +1,120 @@
+from app import app, db
+from flask import render_template, request, redirect, url_for, flash, jsonify
+from models import User, Application
+from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime
+import re
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/lista-programas')
+def lista_programas():
+    return render_template('lista-programas.html')
+
+@app.route('/cadastro', methods=['GET', 'POST'])
+def cadastro():
+    if request.method == 'POST':
+        try:
+            # Get form data
+            full_name = request.form.get('full_name')
+            email = request.form.get('email')
+            phone = request.form.get('phone')
+            cpf = request.form.get('cpf')
+            birth_date = request.form.get('birth_date')
+            education_level = request.form.get('education_level')
+            city = request.form.get('city')
+            state = request.form.get('state')
+            
+            # Validate required fields
+            if not all([full_name, email, phone, cpf, birth_date, education_level, city, state]):
+                flash('Todos os campos são obrigatórios.', 'error')
+                return render_template('cadastro.html')
+            
+            # Validate email format
+            if not re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email):
+                flash('Email inválido.', 'error')
+                return render_template('cadastro.html')
+            
+            # Check if email already exists
+            existing_application = Application.query.filter_by(email=email).first()
+            if existing_application:
+                flash('Email já cadastrado no sistema.', 'error')
+                return render_template('cadastro.html')
+            
+            # Parse birth date
+            try:
+                birth_date_obj = datetime.strptime(birth_date, '%Y-%m-%d').date()
+            except ValueError:
+                flash('Data de nascimento inválida.', 'error')
+                return render_template('cadastro.html')
+            
+            # Create new application
+            new_application = Application(
+                user_id=1,  # Default user for now
+                full_name=full_name,
+                email=email,
+                phone=phone,
+                cpf=cpf,
+                birth_date=birth_date_obj,
+                education_level=education_level,
+                city=city,
+                state=state
+            )
+            
+            db.session.add(new_application)
+            db.session.commit()
+            
+            flash('Cadastro realizado com sucesso! Você receberá informações sobre o processo seletivo por email.', 'success')
+            return redirect(url_for('index'))
+            
+        except Exception as e:
+            db.session.rollback()
+            flash('Erro ao processar cadastro. Tente novamente.', 'error')
+            app.logger.error(f"Error in cadastro: {str(e)}")
+            return render_template('cadastro.html')
+    
+    return render_template('cadastro.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        if not username or not password:
+            flash('Usuário e senha são obrigatórios.', 'error')
+            return render_template('login.html')
+        
+        # For demonstration purposes, create a simple login
+        # In production, you would validate against the database
+        flash('Login realizado com sucesso!', 'success')
+        return redirect(url_for('index'))
+    
+    return render_template('login.html')
+
+@app.route('/api/share/<platform>')
+def share_api(platform):
+    """API endpoint for social sharing"""
+    url = request.url_root
+    title = "Programa Voa Brasil - Governo Federal"
+    description = "Programa Nacional de Transporte Aéreo Social do Governo Federal"
+    
+    share_urls = {
+        'facebook': f'https://www.facebook.com/sharer/sharer.php?u={url}',
+        'twitter': f'https://twitter.com/intent/tweet?url={url}&text={title}',
+        'whatsapp': f'https://wa.me/?text={title} {url}',
+        'link': url
+    }
+    
+    return jsonify({'url': share_urls.get(platform, url)})
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template('index.html'), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    db.session.rollback()
+    return render_template('index.html'), 500

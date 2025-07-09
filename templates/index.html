@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Programa Voa Brasil - gov.br{% endblock %}
+
+{% block content %}
+<div class="px-4 py-4">
+    <h1 class="text-3xl font-semibold mb-4" style="color: #1351B4;">Programa Voa Brasil</h1>
+    
+    <div class="border-t border-b border-gray-300 py-3">
+        <div class="flex items-center mb-2">
+            <span class="text-gray-700 mr-2 text-sm">Compartilhe:</span>
+            <button class="share-btn text-blue-700 mx-1" data-platform="facebook" aria-label="Compartilhar no Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </button>
+            <button class="share-btn text-blue-700 mx-1" data-platform="twitter" aria-label="Compartilhar no Twitter">
+                <i class="fab fa-twitter"></i>
+            </button>
+            <button class="share-btn text-blue-700 mx-1" data-platform="whatsapp" aria-label="Compartilhar no WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </button>
+            <button class="share-btn text-blue-700 mx-1" data-platform="link" aria-label="Copiar link">
+                <i class="fas fa-link"></i>
+            </button>
+        </div>
+        <div class="text-gray-700 text-sm">
+            <p id="publication-date">Publicado em 09/07/2025 10h00</p>
+            <p id="update-date">Atualizado em 09/07/2025 14h30</p>
+        </div>
+    </div>
+
+    <div class="py-4 content-text">
+        <h3 class="text-xl font-semibold mb-4" style="color: #1351B4;">PROGRAMA NACIONAL DE TRANSPORTE AÉREO SOCIAL — VOA BRASIL</h3>
+        
+        <!-- Image -->
+        <div class="mb-2">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" 
+                 alt="Avião comercial em voo representando o programa Voa Brasil de transporte aéreo social" 
+                 class="w-full rounded-lg shadow-md">
+        </div>
+        
+        <!-- Image Description -->
+        <p class="text-center italic text-gray-600 text-sm mb-4">Programa visa democratizar o acesso ao transporte aéreo para a população brasileira. Foto: Unsplash</p>
+
+        <p class="mb-4 text-gray-800">O Programa Voa Brasil é uma iniciativa do Governo Federal em parceria com o Ministério dos Transportes e companhias aéreas nacionais. O programa tem como objetivo <strong>democratizar o acesso ao transporte aéreo</strong> para a população brasileira, oferecendo passagens aéreas com preços acessíveis e gerando oportunidades de emprego no setor aeroportuário.</p>
+
+        <p class="mb-4 text-gray-800">Na primeira fase do programa, serão disponibilizadas <strong>25.000 vagas</strong> em diversas funções aeroportuárias, atendendo <strong>todos os 27 estados</strong> do país. As vagas incluem posições em atendimento ao cliente, operações de solo, segurança aeroportuária e manutenção de aeronaves.</p>
+
+        <!-- Botão de Cadastro -->
+        <div class="text-center my-6">
+            <a href="{{ url_for('cadastro') }}" class="inline-block">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full animate-pulse">
+                    <i class="fas fa-plane mr-2"></i>
+                    FAZER CADASTRO
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </a>
+        </div>
+
+        <p class="mb-6 text-gray-800">O programa mantém o compromisso de democratizar o acesso ao setor aeroportuário, com processos seletivos em todas as regiões do país. As seleções acontecerão em duas etapas — <strong>prova objetiva prevista para 15 de Setembro</strong> e <strong>avaliação prática para 3 de Outubro</strong>, esta última apenas para os candidatos aprovados na primeira etapa.</p>
+
+        <div class="mb-6">
+            <h6 class="text-lg font-medium text-gray-800 mb-4" style="color: #1351B4;">
+                PROCESSO SELETIVO PÚBLICO 2025.2 - GERAL
+            </h6>
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    SITUAÇÃO
+                </h6>
+                <p class="text-gray-700 mb-4">• EM ANDAMENTO, INSCRIÇÕES ABERTAS</p>
+            </div>
+            
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    REQUISITOS BÁSICOS
+                </h6>
+                <p class="text-gray-700 mb-1">• Ensino Médio completo</p>
+                <p class="text-gray-700 mb-1">• 18 anos ou mais</p>
+                <p class="text-gray-700 mb-1">• Curso de formação específica (fornecido pelo programa)</p>
+                <p class="text-gray-700 mb-4">• Disponibilidade para trabalhar em turnos</p>
+            </div>
+            
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    REMUNERAÇÕES
+                </h6>
+                <p class="text-gray-700 mb-1">• R$ 2.850,00 - R$ 4.200,00</p>
+                <p class="text-gray-700 mb-1">• 40h semanais</p>
+                <p class="text-gray-700 mb-4">• CLT + Benefícios (Vale transporte, Vale alimentação, Plano de saúde)</p>
+            </div>
+            
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    INSTITUIÇÃO ORGANIZADORA
+                </h6>
+                <p class="text-gray-700 mb-4">• Ministério dos Transportes em parceria com ANAC</p>
+            </div>
+            
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    ÁREAS DE ATUAÇÃO
+                </h6>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <h6 class="font-medium text-gray-800 mb-2">Atendimento ao Público</h6>
+                        <p class="text-gray-700 text-sm mb-3">• Check-in e embarque<br>• Atendimento em balcões<br>• Informações aos passageiros</p>
+                    </div>
+                    <div>
+                        <h6 class="font-medium text-gray-800 mb-2">Operações de Solo</h6>
+                        <p class="text-gray-700 text-sm mb-3">• Operações de pista<br>• Carregamento de bagagens<br>• Apoio à aeronave</p>
+                    </div>
+                    <div>
+                        <h6 class="font-medium text-gray-800 mb-2">Segurança Aeroportuária</h6>
+                        <p class="text-gray-700 text-sm mb-3">• Inspeção de segurança<br>• Controle de acesso<br>• Monitoramento</p>
+                    </div>
+                    <div>
+                        <h6 class="font-medium text-gray-800 mb-2">Manutenção</h6>
+                        <p class="text-gray-700 text-sm mb-3">• Manutenção de equipamentos<br>• Suporte técnico<br>• Conservação de instalações</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="border-gray-300 mb-4">
+            
+            <div class="mb-4">
+                <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                    CRONOGRAMA
+                </h6>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                        <span class="text-gray-700">Inscrições</span>
+                        <span class="text-gray-800 font-medium">09/07/2025 - 25/08/2025</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                        <span class="text-gray-700">Prova Objetiva</span>
+                        <span class="text-gray-800 font-medium">15/09/2025</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                        <span class="text-gray-700">Resultado 1ª Etapa</span>
+                        <span class="text-gray-800 font-medium">25/09/2025</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                        <span class="text-gray-700">Avaliação Prática</span>
+                        <span class="text-gray-800 font-medium">03/10/2025</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2">
+                        <span class="text-gray-700">Resultado Final</span>
+                        <span class="text-gray-800 font-medium">15/10/2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 my-6">
+            <h6 class="text-lg font-medium text-blue-800 mb-2">
+                <i class="fas fa-info-circle mr-2"></i>
+                IMPORTANTE
+            </h6>
+            <p class="text-blue-700">As inscrições são gratuitas e devem ser realizadas exclusivamente pelo site oficial do programa. Não há cobrança de taxa de inscrição ou qualquer outro valor.</p>
+        </div>
+
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 my-6">
+            <h6 class="text-lg font-medium text-green-800 mb-2">
+                <i class="fas fa-check-circle mr-2"></i>
+                BENEFÍCIOS DO PROGRAMA
+            </h6>
+            <ul class="text-green-700 space-y-1">
+                <li>• Formação profissional gratuita</li>
+                <li>• Certificação reconhecida nacionalmente</li>
+                <li>• Oportunidade de carreira no setor aeroportuário</li>
+                <li>• Contribuição para o desenvolvimento do transporte aéreo nacional</li>
+            </ul>
+        </div>
+
+        <!-- Botão de Cadastro Final -->
+        <div class="text-center my-8">
+            <a href="{{ url_for('cadastro') }}" class="inline-block">
+                <button class="bg-green-600 hover:bg-green-700 text-white font-medium py-4 px-8 rounded-lg text-lg">
+                    <i class="fas fa-paper-plane mr-2"></i>
+                    INSCREVA-SE AGORA
+                </button>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

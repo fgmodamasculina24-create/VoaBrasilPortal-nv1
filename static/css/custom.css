@@ -1,0 +1,228 @@
+/* Custom CSS for gov.br theme */
+:root {
+    --gov-blue: #1351B4;
+    --gov-blue-hover: #0F4085;
+    --gov-gray: #6C757D;
+    --gov-green: #168821;
+}
+
+/* Header styling */
+.header-govbr {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    transition: background-color 0.2s;
+}
+
+.header-btn:hover {
+    background-color: #f3f4f6;
+}
+
+.gov-logo img {
+    height: 2rem;
+}
+
+/* Navigation */
+.breadcrumb-nav {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Content styling */
+.main-content {
+    min-height: calc(100vh - 200px);
+}
+
+.content-text {
+    line-height: 1.6;
+}
+
+.content-text h3 {
+    color: var(--gov-blue);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.content-text p {
+    margin-bottom: 1rem;
+}
+
+/* Share buttons */
+.share-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.share-btn:hover {
+    background-color: #f3f4f6;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--gov-blue);
+    box-shadow: 0 0 0 3px rgba(19, 81, 180, 0.1);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--gov-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--gov-blue-hover);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Flash messages */
+.flash-messages {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    max-width: 400px;
+}
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    border-color: #a3d9a5;
+    color: #0f5132;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border-color: #f1aeb5;
+    color: #842029;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .header-govbr .flex {
+        flex-wrap: wrap;
+    }
+    
+    .breadcrumb-nav .flex {
+        flex-wrap: wrap;
+    }
+}
+
+/* Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Utility classes */
+.text-gov-blue {
+    color: var(--gov-blue);
+}
+
+.bg-gov-blue {
+    background-color: var(--gov-blue);
+}
+
+.border-gov-blue {
+    border-color: var(--gov-blue);
+}
+
+.hover\:bg-gov-blue:hover {
+    background-color: var(--gov-blue);
+}
+
+.hover\:text-gov-blue:hover {
+    color: var(--gov-blue);
+}
+
+/* Print styles */
+@media print {
+    .header-govbr,
+    .flash-messages,
+    .share-btn {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+}
