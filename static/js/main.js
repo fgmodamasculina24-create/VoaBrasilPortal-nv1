@@ -1,11 +1,8 @@
 // Main JavaScript file for gov.br theme functionality
 
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHeaderFunctionality();
-    initializeShareButtons();
     initializeFormValidation();
     initializeFlashMessages();
-    initializeFooterFunctionality();
 });
 
 // Header functionality
