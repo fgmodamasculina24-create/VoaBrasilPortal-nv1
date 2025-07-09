@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, select, textarea, label 
     }
     
     #user-menu-btn span {
-        display: none;
+        display: inline;
     }
     
     .header-govbr .space-x-1 > * + * {
@@ -87,6 +87,9 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, select, textarea, label 
 /* Content styling */
 .main-content {
     min-height: calc(100vh - 200px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
 }
 
 .content-text {
@@ -221,7 +224,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, select, textarea, label 
 /* Responsive design */
 @media (max-width: 768px) {
     .main-content {
-        padding: 1rem;
+        padding: 0 0.75rem;
     }
     
     .breadcrumb-nav .flex {
