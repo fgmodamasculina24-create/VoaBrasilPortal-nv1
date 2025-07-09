@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes de Vigilância Sanitária - gov.br</title>
+    
+    <!-- External CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.cdnfonts.com/css/rawline" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/custom.css">
+    
+    <!-- SEO and Meta Tags -->
+    <meta name="description" content="Programa Nacional de Agentes de Vigilância Sanitária - Governo Federal">
+    <meta name="keywords" content="vigilância sanitária, governo federal, agentes sanitários, ANVISA, vagas públicas">
+    <meta name="author" content="Governo Federal do Brasil">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Agentes de Vigilância Sanitária - gov.br">
+    <meta property="og:description" content="Programa Nacional de Agentes de Vigilância Sanitária do Governo Federal">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://fd73367b-fc34-4be8-9e20-3bba8289297f-00-xcya9eg65005.spock.replit.dev/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇧🇷</text></svg>">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "sc61y18vti");
+    </script>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="header-govbr">
+        <div class="flex justify-between items-center px-4 py-3">
+            <div class="flex items-center">
+                <a href="/" class="gov-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="gov.br" class="h-8">
+                </a>
+            </div>
+            <div class="flex items-center">
+                <button class="header-btn" id="menu-btn" aria-label="Menu">
+                    <i class="fas fa-ellipsis-v mx-2" style="color: #1451B4;"></i>
+                </button>
+                <div class="w-px h-6 bg-gray-400 mx-2"></div>
+                <button class="header-btn" id="accessibility-btn" aria-label="Acessibilidade">
+                    <i class="fas fa-palette mx-2" style="color: #1451B4;"></i>
+                </button>
+                <i class="fas fa-adjust mx-2" style="color: #1451B4;" aria-hidden="true"></i>
+                <button class="header-btn" id="apps-btn" aria-label="Aplicativos">
+                    <i class="fas fa-th mx-2" style="color: #1451B4;"></i>
+                </button>
+                <a href="/login" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
+                    <i class="fas fa-user mr-2"></i>
+                    <span id="user-menu-text">Entrar</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Title Bar -->
+        <div class="flex justify-between items-center px-4 py-2 border-b border-gray-300">
+            <div class="flex items-center">
+                <button class="header-btn" id="sidebar-toggle" aria-label="Menu lateral">
+                    <i class="fas fa-bars mr-3" style="color: #1451B4;"></i>
+                </button>
+                <span class="text-gray-800 text-sm font-medium">Agência Nacional de Vigilância Sanitária</span>
+            </div>
+            <div class="flex items-center">
+                <button class="header-btn" id="voice-search-btn" aria-label="Busca por voz">
+                    <i class="fas fa-microphone mx-1" style="color: #1451B4;"></i>
+                </button>
+                <button class="header-btn" id="search-toggle-btn" aria-label="Pesquisar">
+                    <i class="fas fa-search mx-1" style="color: #1451B4;"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar (hidden by default) -->
+        <div id="search-bar" class="hidden bg-white border-b border-gray-300 px-4 py-3">
+            <div class="flex items-center max-w-md mx-auto">
+                <div class="relative flex-1">
+                    <input type="text" 
+                           id="header-search-input" 
+                           placeholder="Buscar programas, vagas, ministérios..." 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200">
+                    <button id="header-search-btn" class="absolute right-2 top-2 text-blue-600 hover:text-blue-800">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button id="search-close-btn" class="ml-3 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav flex items-center px-4 py-3 text-sm" aria-label="Navegação estrutural">
+            <div class="flex flex-wrap items-center gap-1">
+                <a href="/" class="text-blue-700 hover:text-blue-800">
+                    <i class="fas fa-home"></i>
+                </a>
+                <span class="mx-1 text-gray-600">></span>
+                <a href="/lista-programas" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <span class="mx-1 text-gray-600">></span>
+                <span class="text-gray-800 text-xs font-medium">Agentes de Vigilância Sanitária</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Flash Messages -->
+    
+        
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <div class="px-4 py-4">
+            <h1 class="text-3xl font-semibold mb-4" style="color: #1351B4;">Agentes de Vigilância Sanitária</h1>
+            
+            <div class="border-t border-b border-gray-300 py-3">
+                <div class="flex items-center mb-2">
+                    <span class="text-gray-700 mr-2 text-sm">Compartilhe:</span>
+                    <button class="share-btn text-blue-700 mx-1" data-platform="facebook" aria-label="Compartilhar no Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="share-btn text-blue-700 mx-1" data-platform="twitter" aria-label="Compartilhar no Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                    <button class="share-btn text-blue-700 mx-1" data-platform="whatsapp" aria-label="Compartilhar no WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="share-btn text-blue-700 mx-1" data-platform="link" aria-label="Copiar link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
+                <div class="text-gray-700 text-sm">
+                    <p id="publication-date">Publicado em 24/05/2025 17h37</p>
+                    <p id="update-date">Atualizado em 24/05/2025 18h29</p>
+                </div>
+            </div>
+
+            <div class="py-4 content-text">
+                <h3 class="text-xl font-semibold mb-4" style="color: #1351B4;">PROGRAMA NACIONAL DE AGENTES DE VIGILÂNCIA SANITÁRIA — PNAVS</h3>
+                
+                <!-- Image -->
+                <div class="mb-2">
+                    <img src="https://i.ibb.co/RVLbTwp/Os-agentes-ira-o-trabahar-no-combate-de-criadouros-de-larvas-do-mosquito-transmissor-da-dengue-chiku.jpg" alt="Agentes de vigilância sanitária em ação, realizando inspeção sanitária em estabelecimento, usando equipamentos de proteção individual" class="w-full rounded-lg shadow-md">
+                </div>
+                
+                <!-- Image Description -->
+                <p class="text-center italic text-gray-600 text-sm mb-4">Os agentes irão trabahar na fiscalização de normas e leis relacionadas à saúde pública. Foto: Jhonantan Cantarelle/Agência Saúde-DF</p>
+
+                <p class="mb-4 text-gray-800">O Programa Nacional de Agentes de Vigilância Sanitária (PNAVS) é uma medida em parceria entre o Governo Federal, Ministério da Saúde e ANVISA. Gerando mais empregos, e garantindo mais qualidade na saúde pública brasileira pois essa é uma <strong>missão nacional</strong> que oferece estabilidade, consolidação de funcionários e mais proteção sanitária aos Municípios do Brasil.</p>
+
+                <p class="mb-4 text-gray-800">Foram aprovadas de primeira demanda <strong>14.2 Mil vagas</strong> que irá atender a <strong>5.565 Municípios</strong> de todo país, após a tomada de vagas e de acordo com a necessidade de profissionais em cada setor de vigilância sanitária, será estipulada uma nova votação para a abertura do segundo processo de seleção de Profissionais.</p>
+
+                <!-- Botão de Cadastro -->
+                <div class="text-center my-6">
+                    <a href="/cadastro" class="inline-block">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full animate-pulse">
+                            <i class="fas fa-user-plus mr-2"></i>
+                            FAZER CADASTRO
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </a>
+                </div>
+
+                <p class="mb-6 text-gray-800">O PNAVS mantém a proposta de democratizar o acesso ao serviço público, com aplicação de provas em todas as regiões do país e um sistema de seleção por blocos temáticos. A nova edição também traz avanços como a realização das provas em dois dias — <strong>provas objetivas previstas para 4 de Agosto</strong> e <strong>discursivas para 12 de Setembro</strong>, estas últimas apenas para os candidatos aprovados na primeira etapa.</p>
+
+                <div class="mb-6">
+                    <h6 class="text-lg font-medium text-gray-800 mb-4" style="color: #1351B4;">
+                        PROCESSO SELETIVO PÚBLICO 2025.2 - GERAL
+                    </h6>
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            SITUAÇÃO
+                        </h6>
+                        <p class="text-gray-700 mb-4">• EM ANDAMENTO, INSCRIÇÕES ABERTAS.</p>
+                    </div>
+                    
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            REQUISITOS BÁSICOS
+                        </h6>
+                        <p class="text-gray-700 mb-1">• Ensino Médio completo</p>
+                        <p class="text-gray-700 mb-1">• 18 anos ou mais - Requisito básico atendido</p>
+                        <p class="text-gray-700 mb-4">• Capacitação gratuita - Fornecida pelo programa</p>
+                    </div>
+                    
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            REMUNERAÇÕES
+                        </h6>
+                        <p class="text-gray-700 mb-1">• R$ 3.324,87 - R$ 5.214,32</p>
+                        <p class="text-gray-700 mb-1">• 30-40h semanais</p>
+                        <p class="text-gray-700 mb-4">• CLT + Benefícios</p>
+                    </div>
+                    
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            INSTITUIÇÃO ORGANIZADORA
+                        </h6>
+                        <p class="text-gray-700 mb-4">• CEBRASPE</p>
+                    </div>
+                    
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            CARGOS DISPONÍVEIS
+                        </h6>
+                        <div class="grid md:grid-cols-2 gap-1 text-sm">
+                            <p class="text-gray-700">• Agente de Vigilância Sanitária</p>
+                            <p class="text-gray-700">• Fiscal Sanitário</p>
+                            <p class="text-gray-700">• Inspetor de Alimentos</p>
+                            <p class="text-gray-700">• Técnico em Vigilância Epidemiológica</p>
+                            <p class="text-gray-700">• Agente de Controle de Endemias</p>
+                            <p class="text-gray-700">• Fiscal de Medicamentos</p>
+                            <p class="text-gray-700">• Técnico em Saúde Ambiental</p>
+                            <p class="text-gray-700">• Analista Sanitário (home office)</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-gray-300 mb-4">
+                    
+                    <div class="mb-4">
+                        <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                            BENEFÍCIOS GARANTIDOS
+                        </h6>
+                        <p class="text-gray-700">
+                            Vale-alimentação • Vale-transporte • Plano de saúde • Férias remuneradas • 13º salário • FGTS • Progressão de carreira
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Seção de Urgência -->
+                <div class="mb-6">
+                    <h6 class="text-lg font-medium text-gray-800 mb-3" style="color: #1351B4;">
+                        VAGAS LIMITADAS POR REGIÃO
+                    </h6>
+                    <p class="text-gray-700">
+                        As inscrições serão encerradas assim que as vagas de cada município forem preenchidas.
+                    </p>
+                </div>
+
+                <!-- Botão de Cadastro -->
+                <div class="text-center my-8">
+                    <a href="/cadastro" class="inline-block">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full animate-pulse">
+                            <i class="fas fa-user-plus mr-2"></i>
+                            FAZER CADASTRO
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </a>
+                    <p class="text-blue-600 font-medium mt-3 text-sm">
+                        <i class="fas fa-clock mr-1"></i>
+                        Processo Oficial • Inscrições abertas • Vagas limitadas
+                    </p>
+                </div>
+
+                <section class="mb-6">
+                    <h5 class="text-lg font-semibold mb-2" style="color: #1351B4;">DETALHES ADICIONAIS</h5>
+                    <ul class="list-disc list-inside mb-4">
+                        <li>Benefícios garantidos conforme Consolidação das Leis do Trabalho (CLT) e regulamentações do Ministério do Trabalho:
+                            <ul class="list-disc list-inside ml-4">
+                                <li>Vale-alimentação;</li>
+                                <li>Vale-transporte;</li>
+                                <li>Férias remuneradas;</li>
+                                <li>13º salário;</li>
+                                <li>Contribuição previdenciária ao INSS.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="mb-6">
+                    <h5 class="text-lg font-semibold mb-2" style="color: #1351B4;">ALCANCE NACIONAL</h5>
+                    <p class="mb-4">O programa terá abrangência em todos os municípios brasileiros, conforme adesão das Prefeituras, com previsão de início do processo seletivo ainda neste semestre. Todas as vagas serão ocupadas por meio de processo público classificatório, com etapas de avaliação objetiva, comprovação de requisitos e participação obrigatória no curso técnico de ambientação e formação básica.</p>
+                </section>
+
+                <section class="mb-6">
+                    <h5 class="text-lg font-semibold mb-2" style="color: #1351B4;">IMPACTO SOCIAL E FUNCIONAL</h5>
+                    <p class="mb-4">O PNAVS visa não apenas ampliar o quadro funcional de vigilância sanitária dos municípios, mas também gerar emprego formal, qualificado e inclusivo para milhares de brasileiros, contribuindo para a redução da informalidade e o fortalecimento do vínculo entre a comunidade e a saúde pública.</p>
+                </section>
+
+                <section class="mb-6">
+                    <h5 class="text-lg font-semibold mb-2" style="color: #1351B4;">COMO PARTICIPAR</h5>
+                    <p class="mb-4">A abertura das inscrições será divulgada em canais oficiais do Governo Federal, portais das prefeituras e sites de instituições parceiras da execução do programa. O processo será oficial, público e transparente, com base em critérios objetivos e ampla concorrência.</p>
+                </section>
+
+                <blockquote class="font-bold mb-4 text-center text-blue-800 text-lg border-l-4 border-blue-600 pl-4 italic">
+                    "Vigilância sanitária é proteção da vida. Trabalho com dignidade é direito de cada um."
+                </blockquote>
+
+                <!-- Botão de Cadastro -->
+                <div class="text-center my-6">
+                    <a href="/cadastro" class="inline-block">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full animate-pulse">
+                            <i class="fas fa-user-plus mr-2"></i>
+                            FAZER CADASTRO
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </a>
+                </div>
+
+                <p class="mb-4">Com o Programa Nacional de Agentes de Vigilância Sanitária, o Governo Federal reafirma seu compromisso com o futuro da saúde pública brasileira e a valorização dos cidadãos em todos os municípios.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a1f44] text-white">
+        <div class="container mx-auto px-6 py-4">
+            <!-- Logo -->
+            <div class="py-6">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo showing gov.br in white text" class="w-40">
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-600"></div>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Menu principal do rodapé">
+                <ul>
+                    <li class="py-3">
+                        <a href="#" class="text-sm hover:text-gray-300">MEC</a>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">EDUCAÇÃO BÁSICA</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Educação Básica">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">ENSINO SUPERIOR</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Ensino Superior">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">PROGRAMAS EDUCACIONAIS</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Programas Educacionais">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="/acesso-informacao" class="text-sm hover:text-gray-300">ACESSO À INFORMAÇÃO</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Acesso à Informação">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">PORTAL DO PROFESSOR</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Portal do Professor">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">CANAIS DE ATENDIMENTO</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Canais de Atendimento">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <a href="#" class="text-sm hover:text-gray-300">POLÍTICAS EDUCACIONAIS</a>
+                        <button class="footer-expand-btn" aria-label="Expandir seção Políticas Educacionais">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </li>
+                    <li class="border-t border-gray-600"></li>
+                </ul>
+            </nav>
+
+            <!-- Cookie Settings -->
+            <div class="mt-6 flex items-center">
+                <button id="cookie-settings" class="flex items-center hover:text-gray-300" aria-label="Redefinir configurações de cookies">
+                    <i class="fas fa-cookie-bite text-lg mr-2"></i>
+                    <span class="text-sm">Redefinir Cookies</span>
+                </button>
+            </div>
+
+            <!-- Social Networks -->
+            <div class="redes-e-logos mt-8">
+                <div class="redes-sociais">
+                    <div class="titulo text-sm font-bold mb-4">Redes sociais</div>
+                    <ul class="portal-redes">
+                        <li class="portalredes-youtube portalredes-item">
+                            <a href="#" aria-label="YouTube" class="social-link">
+                                <i class="fab fa-youtube social-icon"></i>
+                            </a>
+                        </li>
+                        <li class="portalredes-facebook portalredes-item">
+                            <a href="#" aria-label="Facebook" class="social-link">
+                                <i class="fab fa-facebook-f social-icon"></i>
+                            </a>
+                        </li>
+                        <li class="portalredes-twitter portalredes-item">
+                            <a href="#" aria-label="Twitter" class="social-link">
+                                <i class="fab fa-twitter social-icon"></i>
+                            </a>
+                        </li>
+                        <li class="portalredes-instagram portalredes-item">
+                            <a href="#" aria-label="Instagram" class="social-link">
+                                <i class="fab fa-instagram social-icon"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success notification (hidden by default) -->
+    <div id="share-notification" class="share-notification hidden">
+        <div class="notification-content">
+            <i class="fas fa-check-circle text-blue-600"></i>
+            <span>Link copiado com sucesso!</span>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Function to format date in Brazilian format (DD/MM/YYYY HHhMM)
+        function formatBrazilianDate(date) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            
+            return `${day}/${month}/${year} ${hours}h${minutes}`;
+        }
+        
+        // Get current date and time
+        const now = new Date();
+        
+        // Publication date: Previous day, same time (17h37)
+        const publicationDate = new Date(now);
+        publicationDate.setDate(now.getDate() - 1);
+        publicationDate.setHours(17, 37, 0, 0);
+        
+        // Update date: Current date, one hour earlier than current time
+        const updateDate = new Date(now);
+        updateDate.setHours(now.getHours() - 1);
+        
+        // Update the DOM elements
+        const publicationElement = document.getElementById('publication-date');
+        const updateElement = document.getElementById('update-date');
+        
+        if (publicationElement) {
+            publicationElement.textContent = `Publicado em ${formatBrazilianDate(publicationDate)}`;
+        }
+        
+        if (updateElement) {
+            updateElement.textContent = `Atualizado em ${formatBrazilianDate(updateDate)}`;
+        }
+
+        // Verificar se há nome do usuário para mostrar no header
+        const primeiroNomeUsuario = sessionStorage.getItem('primeiroNomeUsuario');
+        const userMenuText = document.getElementById('user-menu-text');
+        
+        if (primeiroNomeUsuario && userMenuText) {
+            userMenuText.textContent = primeiroNomeUsuario;
+        }
+
+        // Search toggle functionality
+        const searchToggleBtn = document.getElementById('search-toggle-btn');
+        const searchBar = document.getElementById('search-bar');
+        const searchCloseBtn = document.getElementById('search-close-btn');
+        const searchInput = document.getElementById('header-search-input');
+
+        if (searchToggleBtn && searchBar) {
+            searchToggleBtn.addEventListener('click', function() {
+                searchBar.classList.remove('hidden');
+                searchInput.focus();
+            });
+        }
+
+        if (searchCloseBtn && searchBar) {
+            searchCloseBtn.addEventListener('click', function() {
+                searchBar.classList.add('hidden');
+                searchInput.value = '';
+            });
+        }
+
+        // Share functionality
+        const shareButtons = document.querySelectorAll('.share-btn');
+        const notification = document.getElementById('share-notification');
+
+        shareButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.getAttribute('data-platform');
+                const url = window.location.href;
+                const title = 'Agentes de Vigilância Sanitária - gov.br';
+                const text = 'Confira o Programa Nacional de Agentes de Vigilância Sanitária';
+
+                switch(platform) {
+                    case 'facebook':
+                        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+                        break;
+                    case 'twitter':
+                        window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank');
+                        break;
+                    case 'whatsapp':
+                        window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+                        break;
+                    case 'link':
+                        navigator.clipboard.writeText(url).then(() => {
+                            if (notification) {
+                                notification.classList.remove('hidden');
+                                setTimeout(() => {
+                                    notification.classList.add('hidden');
+                                }, 3000);
+                            }
+                        });
+                        break;
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
