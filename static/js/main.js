@@ -3,6 +3,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     initializeFormValidation();
     initializeFlashMessages();
+    initializeDynamicDates();
 });
 
 // Header functionality
@@ -385,10 +386,48 @@ function initializeFooterFunctionality() {
     }
 }
 
+// Dynamic dates functionality
+function initializeDynamicDates() {
+    const now = new Date();
+    
+    // Data de publicação: 1 dia anterior às 10h45
+    const pubDate = new Date(now);
+    pubDate.setDate(pubDate.getDate() - 1);
+    pubDate.setHours(10, 45, 0, 0);
+    
+    // Data de atualização: hoje, 1 hora antes do horário atual
+    const updateDate = new Date(now);
+    updateDate.setHours(updateDate.getHours() - 1);
+    
+    // Formatar as datas no padrão brasileiro
+    function formatDate(date) {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        
+        return `${day}/${month}/${year} ${hours}h${minutes}`;
+    }
+    
+    // Atualizar os elementos se existirem
+    const pubDateElement = document.getElementById('pub-date-text');
+    const updateDateElement = document.getElementById('update-date-text');
+    
+    if (pubDateElement) {
+        pubDateElement.textContent = formatDate(pubDate);
+    }
+    
+    if (updateDateElement) {
+        updateDateElement.textContent = formatDate(updateDate);
+    }
+}
+
 // Export functions for global use
 window.govBr = {
     showNotification,
     copyToClipboard,
     printPage,
-    validateCPF
+    validateCPF,
+    initializeDynamicDates
 };
