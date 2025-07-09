@@ -2,8 +2,10 @@ from app import app, db
 from flask import render_template, request, redirect, url_for, flash, jsonify
 from models import User, Application
 from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import datetime
+from datetime import datetime, timedelta
 import re
+import requests
+import random
 
 @app.route('/')
 def index():
@@ -80,6 +82,32 @@ def cadastro():
 @app.route('/login')
 def login():
     return render_template('login.html')
+
+@app.route('/api/consulta-cpf/<cpf>')
+def consulta_cpf(cpf):
+    """API endpoint for CPF consultation"""
+    try:
+        # Remove any formatting from CPF
+        cpf_clean = re.sub(r'\D', '', cpf)
+        
+        # Make request to external API
+        api_url = f"https://consulta.fontesderenda.blog/cpf.php?token=1285fe4s-e931-4071-a848-3fac8273c55a&cpf={cpf_clean}"
+        response = requests.get(api_url, timeout=10)
+        
+        if response.status_code == 200:
+            data = response.json()
+            return jsonify(data)
+        else:
+            return jsonify({"error": "API request failed"}), 500
+            
+    except requests.RequestException as e:
+        return jsonify({"error": "Connection error"}), 500
+    except Exception as e:
+        return jsonify({"error": "Internal error"}), 500
+
+@app.route('/verificar')
+def verificar():
+    return render_template('verificar.html')
 
 @app.route('/api/share/<platform>')
 def share_api(platform):
