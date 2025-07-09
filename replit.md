@@ -7,6 +7,8 @@ This is a Flask-based web application for the "Programa Voa Brasil" (Voa Brasil 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Font: "rawline", "Helvetica", "Arial", sans-serif for entire project.
+Footer: Use exact gov.br footer template with dark blue background (#0a1f44).
 
 ## System Architecture
 
