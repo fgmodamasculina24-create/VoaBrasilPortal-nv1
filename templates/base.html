@@ -33,24 +33,24 @@
     <!-- Header -->
     <header class="header-govbr">
         <div class="flex justify-between items-center px-4 py-3">
-            <div class="flex items-center">
+            <div class="flex items-center flex-shrink-0">
                 <a href="{{ url_for('index') }}" class="gov-logo">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="gov.br" class="h-8">
                 </a>
             </div>
-            <div class="flex items-center">
+            <div class="flex items-center space-x-1 flex-shrink-0">
                 <button class="header-btn" id="menu-btn" aria-label="Menu">
-                    <i class="fas fa-ellipsis-v mx-2" style="color: #1451B4;"></i>
+                    <i class="fas fa-ellipsis-v" style="color: #1451B4;"></i>
                 </button>
-                <div class="w-px h-6 bg-gray-400 mx-2"></div>
+                <div class="w-px h-6 bg-gray-400 mx-1"></div>
                 <button class="header-btn" id="accessibility-btn" aria-label="Acessibilidade">
-                    <i class="fas fa-palette mx-2" style="color: #1451B4;"></i>
+                    <i class="fas fa-palette" style="color: #1451B4;"></i>
                 </button>
-                <i class="fas fa-adjust mx-2" style="color: #1451B4;" aria-hidden="true"></i>
+                <i class="fas fa-adjust mx-1" style="color: #1451B4;" aria-hidden="true"></i>
                 <button class="header-btn" id="apps-btn" aria-label="Aplicativos">
-                    <i class="fas fa-th mx-2" style="color: #1451B4;"></i>
+                    <i class="fas fa-th" style="color: #1451B4;"></i>
                 </button>
-                <a href="{{ url_for('login') }}" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
+                <a href="{{ url_for('login') }}" id="user-menu-btn" class="bg-blue-700 text-white px-3 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium ml-2">
                     <i class="fas fa-user mr-2"></i>
                     <span id="user-menu-text">Entrar</span>
                 </a>
@@ -59,18 +59,18 @@
 
         <!-- Title Bar -->
         <div class="flex justify-between items-center px-4 py-2 border-b border-gray-300">
-            <div class="flex items-center">
-                <button class="header-btn" id="sidebar-toggle" aria-label="Menu lateral">
-                    <i class="fas fa-bars mr-3" style="color: #1451B4;"></i>
+            <div class="flex items-center flex-1 min-w-0">
+                <button class="header-btn flex-shrink-0" id="sidebar-toggle" aria-label="Menu lateral">
+                    <i class="fas fa-bars mr-2" style="color: #1451B4;"></i>
                 </button>
-                <span class="text-gray-800 text-sm font-medium">Ministério dos Transportes</span>
+                <span class="text-gray-800 text-sm font-medium truncate">Ministério dos Transportes</span>
             </div>
-            <div class="flex items-center">
+            <div class="flex items-center space-x-1 flex-shrink-0">
                 <button class="header-btn" id="voice-search-btn" aria-label="Busca por voz">
-                    <i class="fas fa-microphone mx-1" style="color: #1451B4;"></i>
+                    <i class="fas fa-microphone" style="color: #1451B4;"></i>
                 </button>
                 <button class="header-btn" id="search-toggle-btn" aria-label="Pesquisar">
-                    <i class="fas fa-search mx-1" style="color: #1451B4;"></i>
+                    <i class="fas fa-search" style="color: #1451B4;"></i>
                 </button>
             </div>
         </div>
