@@ -77,21 +77,8 @@ def cadastro():
     
     return render_template('cadastro.html')
 
-@app.route('/login', methods=['GET', 'POST'])
+@app.route('/login')
 def login():
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        
-        if not username or not password:
-            flash('Usuário e senha são obrigatórios.', 'error')
-            return render_template('login.html')
-        
-        # For demonstration purposes, create a simple login
-        # In production, you would validate against the database
-        flash('Login realizado com sucesso!', 'success')
-        return redirect(url_for('index'))
-    
     return render_template('login.html')
 
 @app.route('/api/share/<platform>')
