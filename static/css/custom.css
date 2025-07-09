@@ -6,59 +6,6 @@
     --gov-green: #168821;
 }
 
-/* Font family configuration */
-body, html, * {
-    font-family: "rawline", "Helvetica", "Arial", sans-serif !important;
-}
-
-/* Footer specific styles */
-.footer-expand-btn {
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    padding: 0.25rem;
-    border-radius: 0.125rem;
-    transition: background-color 0.2s;
-}
-
-.footer-expand-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 0.375rem;
-    color: white;
-    text-decoration: none;
-    transition: background-color 0.2s;
-}
-
-.social-link:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.social-icon {
-    font-size: 1.25rem;
-}
-
-.portal-redes {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.portalredes-item {
-    margin: 0;
-}
-
 /* Header styling */
 .header-govbr {
     background-color: white;

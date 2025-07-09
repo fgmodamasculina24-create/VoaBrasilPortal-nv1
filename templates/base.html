@@ -50,7 +50,7 @@
                 <button class="header-btn" id="apps-btn" aria-label="Aplicativos">
                     <i class="fas fa-th mx-2" style="color: #1451B4;"></i>
                 </button>
-                <a href="#" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
+                <a href="{{ url_for('login') }}" id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-sm font-medium">
                     <i class="fas fa-user mr-2"></i>
                     <span id="user-menu-text">Entrar</span>
                 </a>
@@ -63,7 +63,7 @@
                 <button class="header-btn" id="sidebar-toggle" aria-label="Menu lateral">
                     <i class="fas fa-bars mr-3" style="color: #1451B4;"></i>
                 </button>
-                <span class="text-gray-800 text-sm font-medium">Programa Voa Brasil</span>
+                <span class="text-gray-800 text-sm font-medium">Ministério dos Transportes</span>
             </div>
             <div class="flex items-center">
                 <button class="header-btn" id="voice-search-btn" aria-label="Busca por voz">
@@ -100,7 +100,7 @@
                     <i class="fas fa-home"></i>
                 </a>
                 <span class="mx-1 text-gray-600">></span>
-                <a href="#" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <a href="{{ url_for('lista_programas') }}" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
                 <span class="mx-1 text-gray-600">></span>
                 <span class="text-gray-800 text-xs font-medium">{% block breadcrumb_title %}Programa Voa Brasil{% endblock %}</span>
             </div>
@@ -127,103 +127,36 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#0a1f44] text-white">
-        <div class="container mx-auto px-6 py-4">
-            <!-- Logo -->
-            <div class="py-6">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo showing gov.br in white text" class="w-40">
-            </div>
-
-            <!-- Divider -->
-            <div class="border-t border-gray-600"></div>
-
-            <!-- Navigation Menu -->
-            <nav aria-label="Menu principal do rodapé">
-                <ul>
-                    <li class="py-3">
-                        <a href="#" class="text-sm hover:text-gray-300">MEC</a>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">EDUCAÇÃO BÁSICA</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Educação Básica">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">ENSINO SUPERIOR</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Ensino Superior">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">PROGRAMAS EDUCACIONAIS</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Programas Educacionais">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="/acesso-informacao" class="text-sm hover:text-gray-300">ACESSO À INFORMAÇÃO</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Acesso à Informação">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">PORTAL DO PROFESSOR</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Portal do Professor">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">CANAIS DE ATENDIMENTO</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Canais de Atendimento">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <a href="#" class="text-sm hover:text-gray-300">POLÍTICAS EDUCACIONAIS</a>
-                        <button class="footer-expand-btn" aria-label="Expandir seção Políticas Educacionais">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </button>
-                    </li>
-                    <li class="border-t border-gray-600"></li>
-                </ul>
-            </nav>
-
-            <!-- Cookie Settings -->
-            <div class="mt-6 flex items-center">
-                <button id="cookie-settings" class="flex items-center hover:text-gray-300" aria-label="Redefinir configurações de cookies">
-                    <i class="fas fa-cookie-bite text-lg mr-2"></i>
-                    <span class="text-sm">Redefinir Cookies</span>
-                </button>
-            </div>
-
-            <!-- Social Networks -->
-            <div class="redes-e-logos mt-8">
-                <div class="redes-sociais">
-                    <div class="titulo text-sm font-bold mb-4">Redes sociais</div>
-                    <ul class="portal-redes">
-                        <li class="portalredes-youtube portalredes-item">
-                            <a href="#" aria-label="YouTube" class="social-link">
-                                <i class="fab fa-youtube social-icon"></i>
-                            </a>
-                        </li>
-                        <li class="portalredes-facebook portalredes-item">
-                            <a href="#" aria-label="Facebook" class="social-link">
-                                <i class="fab fa-facebook-f social-icon"></i>
-                            </a>
-                        </li>
-                        <li class="portalredes-twitter portalredes-item">
-                            <a href="#" aria-label="Twitter" class="social-link">
-                                <i class="fab fa-twitter social-icon"></i>
-                            </a>
-                        </li>
-                        <li class="portalredes-instagram portalredes-item">
-                            <a href="#" aria-label="Instagram" class="social-link">
-                                <i class="fab fa-instagram social-icon"></i>
-                            </a>
-                        </li>
+    <footer class="bg-gray-100 border-t border-gray-300 mt-12 py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Governo Federal</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Presidência da República</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Ministério dos Transportes</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Portal gov.br</a></li>
                     </ul>
                 </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Serviços</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Programas Governamentais</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Concursos Públicos</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Transparência</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: #1351B4;">Contato</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-blue-600">Ouvidoria</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Fale Conosco</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Acessibilidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 mt-8 pt-6 text-center text-sm text-gray-600">
+                <p>&copy; 2025 Governo Federal do Brasil. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
