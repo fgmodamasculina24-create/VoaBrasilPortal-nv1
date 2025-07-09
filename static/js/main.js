@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeShareButtons();
     initializeFormValidation();
     initializeFlashMessages();
+    initializeFooterFunctionality();
 });
 
 // Header functionality
@@ -364,6 +365,27 @@ document.addEventListener('keydown', function(e) {
 // Print functionality
 function printPage() {
     window.print();
+}
+
+// Footer functionality
+function initializeFooterFunctionality() {
+    // Footer expand buttons
+    const footerExpandBtns = document.querySelectorAll('.footer-expand-btn');
+    footerExpandBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // This is a placeholder for footer expansion functionality
+            // In a real implementation, this would expand/collapse menu sections
+            console.log('Footer section expansion not implemented yet');
+        });
+    });
+
+    // Cookie settings button
+    const cookieSettingsBtn = document.getElementById('cookie-settings');
+    if (cookieSettingsBtn) {
+        cookieSettingsBtn.addEventListener('click', function() {
+            showNotification('Configurações de cookies serão implementadas em breve.', 'info');
+        });
+    }
 }
 
 // Export functions for global use
