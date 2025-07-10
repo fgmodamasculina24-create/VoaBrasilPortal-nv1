@@ -49,10 +49,10 @@
 
         .form-input {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
             transition: border-color 0.3s;
         }
         
@@ -64,9 +64,10 @@
         
         .form-label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #374151;
+            margin-bottom: 6px;
+            font-weight: 400;
+            color: #4b5563;
+            font-size: 14px;
         }
         
         .email-dropdown {
@@ -101,42 +102,63 @@
         .loading-step {
             display: flex;
             align-items: center;
-            padding: 16px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            background-color: #f9fafb;
-            border: 1px solid #e5e7eb;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #e5e7eb;
+            opacity: 0.5;
+            transition: all 0.3s ease;
         }
         
         .loading-step.active {
-            background-color: #eff6ff;
-            border-color: #3b82f6;
+            background-color: #f0f9ff;
+            border-left-color: #3b82f6;
+            opacity: 1;
         }
         
         .loading-step.completed {
-            background-color: #f0f9ff;
-            border-color: #10b981;
+            background-color: #f0fdf4;
+            border-left-color: #10b981;
+            opacity: 1;
         }
         
-        .spinner {
-            width: 20px;
-            height: 20px;
+        .loading-indicator {
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .loading-step.active .loading-indicator {
             border: 2px solid #e5e7eb;
             border-top: 2px solid #3b82f6;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 12px;
+            animation: spin 1.5s linear infinite;
         }
         
-        .checkmark {
-            width: 20px;
-            height: 20px;
+        .loading-step.completed .loading-indicator {
             background-color: #10b981;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 12px;
+        }
+        
+        .loading-step.completed .loading-indicator::after {
+            content: '✓';
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .loading-text {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .loading-step.active .loading-text {
+            color: #374151;
+            font-weight: 500;
         }
         
         @keyframes spin {
@@ -216,38 +238,36 @@
     </header>
 
     <!-- Main Content -->
-    <main class="main-content py-8">
-        <div class="max-w-2xl mx-auto px-4">
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
-                <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Dados Cadastrais</h1>
+    <main class="main-content py-6">
+        <div class="max-w-lg mx-auto px-4">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h1 class="text-xl font-medium text-gray-800 mb-6 text-center">Dados Cadastrais</h1>
                 
                 <!-- User Data Display -->
-                <div class="mb-8">
-                    <h2 class="text-lg font-semibold text-gray-700 mb-4">Informações Pessoais</h2>
-                    
-                    <div class="space-y-4">
+                <div class="mb-6">
+                    <div class="grid grid-cols-1 gap-3">
                         <div>
                             <label class="form-label">Nome Completo</label>
                             <input type="text" id="display-name" class="form-input bg-gray-50" readonly>
                         </div>
                         
-                        <div>
-                            <label class="form-label">CPF</label>
-                            <input type="text" id="display-cpf" class="form-input bg-gray-50" readonly>
-                        </div>
-                        
-                        <div>
-                            <label class="form-label">Data de Nascimento</label>
-                            <input type="text" id="display-birth-date" class="form-input bg-gray-50" readonly>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="form-label">CPF</label>
+                                <input type="text" id="display-cpf" class="form-input bg-gray-50" readonly>
+                            </div>
+                            
+                            <div>
+                                <label class="form-label">Data de Nascimento</label>
+                                <input type="text" id="display-birth-date" class="form-input bg-gray-50" readonly>
+                            </div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Contact Data Form -->
-                <div class="mb-8">
-                    <h2 class="text-lg font-semibold text-gray-700 mb-4">Dados de Contato</h2>
-                    
-                    <div class="space-y-4">
+                <div class="mb-6">
+                    <div class="space-y-3">
                         <div class="relative">
                             <label class="form-label">E-mail</label>
                             <input type="email" id="email-input" class="form-input" placeholder="Digite seu e-mail">
@@ -269,39 +289,39 @@
                 </div>
                 
                 <!-- Terms Agreement -->
-                <div class="mb-8">
+                <div class="mb-6">
                     <div class="flex items-start space-x-3">
-                        <input type="checkbox" id="terms-checkbox" class="mt-1 h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                        <label for="terms-checkbox" class="text-sm text-gray-700">
-                            Eu declaro que estou ciente de que os dados fornecidos serão utilizados exclusivamente para a realização do cadastro no Programa Voa Brasil, conforme estabelecido pela Lei Geral de Proteção de Dados (LGPD). Confirmo que todas as informações prestadas são verdadeiras e estão corretas, e autorizo o uso destes dados para fins de participação no programa governamental.
+                        <input type="checkbox" id="terms-checkbox" class="mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="terms-checkbox" class="text-xs text-gray-600 leading-relaxed">
+                            Declaro que os dados são verdadeiros e autorizo seu uso exclusivo para o Programa Voa Brasil, conforme LGPD.
                         </label>
                     </div>
                 </div>
                 
                 <!-- Submit Button -->
-                <div class="text-center mb-6">
+                <div class="text-center mb-4">
                     <button id="confirm-btn" class="register-btn text-white" disabled>
                         Confirmar Dados
                     </button>
                 </div>
                 
                 <!-- Loading Steps -->
-                <div id="loading-container" class="hidden">
+                <div id="loading-container" class="hidden space-y-3">
                     <div class="loading-step" id="step-1">
-                        <div class="spinner"></div>
-                        <span>Verificando dados junto ao Ministério do Turismo</span>
+                        <div class="loading-indicator"></div>
+                        <span class="loading-text">Verificando dados no Ministério do Turismo</span>
                     </div>
                     <div class="loading-step" id="step-2">
-                        <div class="spinner"></div>
-                        <span>Consultando elegibilidade do CPF</span>
+                        <div class="loading-indicator"></div>
+                        <span class="loading-text">Consultando elegibilidade do CPF</span>
                     </div>
                     <div class="loading-step" id="step-3">
-                        <div class="spinner"></div>
-                        <span>Verificando disponibilidade do programa</span>
+                        <div class="loading-indicator"></div>
+                        <span class="loading-text">Verificando disponibilidade do programa</span>
                     </div>
                     <div class="loading-step" id="step-4">
-                        <div class="spinner"></div>
-                        <span>Analisando documentação</span>
+                        <div class="loading-indicator"></div>
+                        <span class="loading-text">Analisando documentação</span>
                     </div>
                 </div>
             </div>
@@ -489,33 +509,26 @@
                 loadingContainer.classList.remove('hidden');
                 confirmBtn.style.display = 'none';
                 
-                const steps = [
-                    { id: 'step-1', text: 'Verificando dados junto ao Ministério do Turismo' },
-                    { id: 'step-2', text: 'Consultando elegibilidade do CPF' },
-                    { id: 'step-3', text: 'Verificando disponibilidade do programa' },
-                    { id: 'step-4', text: 'Analisando documentação' }
-                ];
-                
+                const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
                 let currentStep = 0;
                 
                 function processStep() {
                     if (currentStep < steps.length) {
-                        const stepElement = document.getElementById(steps[currentStep].id);
+                        const stepElement = document.getElementById(steps[currentStep]);
                         stepElement.classList.add('active');
                         
                         setTimeout(() => {
                             stepElement.classList.remove('active');
                             stepElement.classList.add('completed');
-                            stepElement.querySelector('.spinner').outerHTML = '<div class="checkmark"><i class="fas fa-check text-white text-xs"></i></div>';
                             
                             currentStep++;
                             processStep();
-                        }, 3000);
+                        }, 4000); // Velocidade mais lenta: 4 segundos
                     } else {
                         // All steps completed - redirect to success page
                         setTimeout(() => {
                             window.location.href = '/vagas';
-                        }, 1000);
+                        }, 1500);
                     }
                 }
                 
