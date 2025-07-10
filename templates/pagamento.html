@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento PIX - Programa Voa Brasil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Rawline', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .header-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .header-btn:hover {
+            background-color: #e5e7eb;
+        }
+
+        .breadcrumb-nav {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .payment-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .pix-code-card {
+            background: #f8f9fa;
+            border: 2px dashed #6b7280;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 20px auto;
+        }
+        
+        .copy-btn {
+            background: #1451B4;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #1040a0;
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #1451B4;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-card {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .footer-expand-btn {
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .footer-expand-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-white shadow-sm">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+            <div class="flex items-center space-x-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo" class="h-8">
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="header-btn" aria-label="Acessibilidade">
+                    <i class="fas fa-palette" style="color: #1451B4;"></i>
+                </span>
+                <i class="fas fa-adjust mx-1" style="color: #1451B4;" aria-hidden="true"></i>
+                <span class="header-btn" aria-label="Aplicativos">
+                    <i class="fas fa-th" style="color: #1451B4;"></i>
+                </span>
+                <span id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-base ml-2">
+                    <i class="fas fa-user mr-2"></i>
+                    <span id="user-menu-text">Entrar</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Title Bar -->
+        <div class="flex justify-between items-center px-4 py-2 border-b border-gray-300">
+            <div class="flex items-center flex-1 min-w-0">
+                <span class="header-btn flex-shrink-0" aria-label="Menu lateral">
+                    <i class="fas fa-bars mr-2" style="color: #1451B4;"></i>
+                </span>
+                <span class="text-gray-800 text-sm font-medium truncate">Ministério dos Transportes</span>
+            </div>
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <span class="header-btn" aria-label="Busca por voz">
+                    <i class="fas fa-microphone" style="color: #1451B4;"></i>
+                </span>
+                <span class="header-btn" aria-label="Pesquisar">
+                    <i class="fas fa-search" style="color: #1451B4;"></i>
+                </span>
+            </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav flex items-center px-4 py-3 text-sm" aria-label="Navegação estrutural">
+            <div class="flex flex-wrap items-center gap-1">
+                <a href="{{ url_for('index') }}" class="text-blue-700 hover:text-blue-800">
+                    <i class="fas fa-home"></i>
+                </a>
+                <span class="mx-1 text-gray-600">></span>
+                <a href="{{ url_for('lista_programas') }}" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <span class="mx-1 text-gray-600">></span>
+                <a href="{{ url_for('aprovado') }}" class="text-blue-700 hover:text-blue-800 text-xs">Cadastro Aprovado</a>
+                <span class="mx-1 text-gray-600">></span>
+                <span class="text-gray-800 text-xs font-medium">Pagamento</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content py-8">
+        <div class="max-w-2xl mx-auto px-4">
+            <!-- Payment Header -->
+            <div class="payment-card">
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-credit-card text-blue-600 text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-xl font-semibold text-gray-900 mb-2">Pagamento da Taxa de Adesão</h1>
+                        <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                            Complete o pagamento da taxa de adesão para finalizar seu cadastro no Programa Voa Brasil.
+                        </p>
+                        <div class="text-sm text-gray-600">
+                            <strong>Valor:</strong> R$ 29,90 | <strong>Método:</strong> PIX
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-container" class="payment-card text-center">
+                <div class="loading-spinner"></div>
+                <p class="text-gray-600 mt-4">Gerando código PIX...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-container" class="error-card hidden">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-medium text-gray-900 mb-2">Erro ao Gerar PIX</h3>
+                        <p id="error-message" class="text-sm text-gray-700 mb-4"></p>
+                        <button onclick="generatePix()" class="copy-btn">
+                            <i class="fas fa-redo mr-2"></i>Tentar Novamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIX Payment -->
+            <div id="pix-container" class="payment-card hidden">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Código PIX Gerado</h2>
+                
+                <!-- QR Code -->
+                <div class="text-center mb-6">
+                    <div class="qr-code-container">
+                        <div id="qr-code-placeholder" class="text-gray-500">
+                            <i class="fas fa-qrcode text-6xl mb-2"></i>
+                            <p>QR Code será exibido aqui</p>
+                        </div>
+                        <img id="qr-code-image" class="hidden max-w-xs mx-auto" alt="QR Code PIX">
+                    </div>
+                    <p class="text-sm text-gray-600">Escaneie o QR Code com seu app do banco</p>
+                </div>
+
+                <!-- PIX Code -->
+                <div class="pix-code-card">
+                    <h3 class="text-base font-medium text-gray-900 mb-3">Código PIX Copia e Cola</h3>
+                    <div class="bg-white border border-gray-300 rounded p-3 mb-3">
+                        <code id="pix-code" class="text-xs text-gray-800 break-all"></code>
+                    </div>
+                    <button onclick="copyPixCode()" class="copy-btn">
+                        <i class="fas fa-copy mr-2"></i>Copiar Código PIX
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 class="font-medium text-blue-900 mb-2">Como pagar com PIX:</h4>
+                    <ol class="text-sm text-blue-800 space-y-1">
+                        <li>1. Abra o app do seu banco</li>
+                        <li>2. Escaneie o QR Code ou cole o código PIX</li>
+                        <li>3. Confirme o pagamento de R$ 29,90</li>
+                        <li>4. Aguarde a confirmação automática</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a1f44] text-white">
+        <div class="container mx-auto px-6 py-4">
+            <!-- Logo -->
+            <div class="py-6">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo showing gov.br in white text" class="w-32 brightness-0 invert">
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-600"></div>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Menu principal do rodapé">
+                <ul>
+                    <li class="py-3">
+                        <a href="#" class="text-sm hover:text-gray-300">MEC</a>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">EDUCAÇÃO BÁSICA</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Educação Básica">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ENSINO SUPERIOR</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Ensino Superior">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">PROGRAMAS EDUCACIONAIS</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Programas Educacionais">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ACESSO À INFORMAÇÃO</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Acesso à Informação">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">PARTICIPE</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Participe">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ASSUNTOS</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Assuntos">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Additional Links -->
+            <div class="border-t border-gray-600 pt-4 mt-4">
+                <div class="flex flex-wrap justify-center space-x-6 text-xs">
+                    <a href="#" class="hover:text-gray-300">Órgãos do Governo</a>
+                    <a href="#" class="hover:text-gray-300">Acesso à Informação</a>
+                    <a href="#" class="hover:text-gray-300">Legislação</a>
+                    <a href="#" class="hover:text-gray-300">Acessibilidade</a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center text-xs text-gray-400 mt-6">
+                <p>Todo o conteúdo deste site está publicado sob a licença Creative Commons CC BY ND 3.0 Brasil.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data from localStorage
+            try {
+                const userData = JSON.parse(localStorage.getItem('userData'));
+                if (userData && userData.DADOS && userData.DADOS.nome) {
+                    const firstName = userData.DADOS.nome.split(' ')[0];
+                    const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+                    document.getElementById('user-menu-text').textContent = formattedName;
+                }
+            } catch (error) {
+                console.log('Erro ao carregar dados do usuário:', error);
+            }
+            
+            // Generate PIX automatically when page loads
+            generatePix();
+        });
+        
+        function generatePix() {
+            const loadingContainer = document.getElementById('loading-container');
+            const errorContainer = document.getElementById('error-container');
+            const pixContainer = document.getElementById('pix-container');
+            
+            // Show loading, hide others
+            loadingContainer.classList.remove('hidden');
+            errorContainer.classList.add('hidden');
+            pixContainer.classList.add('hidden');
+            
+            // Get user data from localStorage
+            let userData;
+            try {
+                userData = JSON.parse(localStorage.getItem('userData'));
+                if (!userData || !userData.DADOS) {
+                    throw new Error('Dados do usuário não encontrados');
+                }
+            } catch (error) {
+                showError('Dados do usuário não encontrados. Faça login novamente.');
+                return;
+            }
+            
+            // Prepare payment data
+            const paymentData = {
+                name: userData.DADOS.nome,
+                email: localStorage.getItem('userEmail') || 'usuario@email.com',
+                cpf: userData.DADOS.cpf,
+                phone: localStorage.getItem('userPhone') || '11999999999'
+            };
+            
+            // Make API call
+            fetch('/api/create-pix-payment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(paymentData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingContainer.classList.add('hidden');
+                
+                if (data.success) {
+                    // Show PIX data
+                    document.getElementById('pix-code').textContent = data.pixCode;
+                    
+                    if (data.pixQrCode) {
+                        const qrCodeImage = document.getElementById('qr-code-image');
+                        const qrCodePlaceholder = document.getElementById('qr-code-placeholder');
+                        qrCodeImage.src = data.pixQrCode;
+                        qrCodeImage.classList.remove('hidden');
+                        qrCodePlaceholder.classList.add('hidden');
+                    }
+                    
+                    pixContainer.classList.remove('hidden');
+                } else {
+                    showError(data.error || 'Erro ao gerar PIX');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                loadingContainer.classList.add('hidden');
+                showError('Erro de conexão. Tente novamente.');
+            });
+        }
+        
+        function showError(message) {
+            document.getElementById('error-message').textContent = message;
+            document.getElementById('error-container').classList.remove('hidden');
+        }
+        
+        function copyPixCode() {
+            const pixCode = document.getElementById('pix-code').textContent;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(pixCode).then(() => {
+                    showNotification('Código PIX copiado!');
+                }).catch(() => {
+                    fallbackCopy(pixCode);
+                });
+            } else {
+                fallbackCopy(pixCode);
+            }
+        }
+        
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showNotification('Código PIX copiado!');
+            } catch (err) {
+                showNotification('Erro ao copiar código');
+            }
+            document.body.removeChild(textArea);
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
