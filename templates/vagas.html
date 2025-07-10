@@ -149,7 +149,7 @@
             </div>
             
             <div class="text-center text-gray-600 text-sm mt-4">
-                <p>Apenas <strong class="text-orange-600">4% das vagas</strong> ainda estão disponíveis</p>
+                <p>Apenas <strong class="text-orange-600">0.2% dos cadastros</strong> ainda estão disponíveis</p>
             </div>
         </div>
         
@@ -187,15 +187,15 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('welcome-message').textContent = 'Olá, Participante!';
     }
     
-    // Dados das vagas - números atualizados
+    // Dados das vagas - números corretos
     const totalCadastros = 3452750;
     let realizados = 3445862;
-    let disponiveis = totalCadastros - realizados; // 6888
+    let disponiveis = 6843; // Valor fixo conforme especificado
     let percentualRealizado = Math.floor((realizados / totalCadastros) * 100); // ~99.8%
     
     // Animação da barra de progresso
     setTimeout(() => {
-        document.getElementById('progress-fill').style.width = percentualPreenchido + '%';
+        document.getElementById('progress-fill').style.width = percentualRealizado + '%';
         
         // Animação do percentual
         let currentPercentage = 0;
@@ -203,8 +203,8 @@ document.addEventListener('DOMContentLoaded', function() {
             currentPercentage += 2;
             document.getElementById('percentage').textContent = currentPercentage + '%';
             
-            if (currentPercentage >= percentualPreenchido) {
-                document.getElementById('percentage').textContent = percentualPreenchido + '%';
+            if (currentPercentage >= percentualRealizado) {
+                document.getElementById('percentage').textContent = percentualRealizado + '%';
                 clearInterval(percentageInterval);
             }
         }, 40);
@@ -234,36 +234,36 @@ document.addEventListener('DOMContentLoaded', function() {
     // Iniciar animações dos contadores após 1 segundo
     setTimeout(() => {
         animateCounter('total-counter', totalCadastros, 2500);
-        animateCounter('filled-counter', vagasPreenchidas, 2000);
-        animateCounter('available-counter', vagasDisponiveis, 1500);
+        animateCounter('filled-counter', realizados, 2000);
+        animateCounter('available-counter', disponiveis, 1500);
     }, 1000);
     
-    // Simulação em tempo real de vagas sendo preenchidas
+    // Simulação em tempo real de cadastros sendo realizados
     setTimeout(() => {
         setInterval(() => {
-            if (vagasDisponiveis > 0) {
-                // Aumenta entre 1 e 4 vagas preenchidas
-                const novasVagas = Math.floor(Math.random() * 4) + 1;
-                const vagasParaPreencher = Math.min(novasVagas, vagasDisponiveis);
+            if (disponiveis > 0) {
+                // Aumenta entre 1 e 4 cadastros realizados
+                const novosCadastros = Math.floor(Math.random() * 4) + 1;
+                const cadastrosParaRealizar = Math.min(novosCadastros, disponiveis);
                 
-                vagasPreenchidas += vagasParaPreencher;
-                vagasDisponiveis -= vagasParaPreencher;
+                realizados += cadastrosParaRealizar;
+                disponiveis -= cadastrosParaRealizar;
                 
                 // Atualiza percentual
-                percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100);
+                percentualRealizado = Math.floor((realizados / totalCadastros) * 100);
                 
                 // Atualiza display dos números
-                document.getElementById('filled-counter').textContent = vagasPreenchidas.toLocaleString('pt-BR');
-                document.getElementById('available-counter').textContent = vagasDisponiveis.toLocaleString('pt-BR');
-                document.getElementById('percentage').textContent = percentualPreenchido + '%';
+                document.getElementById('filled-counter').textContent = realizados.toLocaleString('pt-BR');
+                document.getElementById('available-counter').textContent = disponiveis.toLocaleString('pt-BR');
+                document.getElementById('percentage').textContent = percentualRealizado + '%';
                 
                 // Atualiza barra de progresso
-                document.getElementById('progress-fill').style.width = percentualPreenchido + '%';
+                document.getElementById('progress-fill').style.width = percentualRealizado + '%';
                 
                 // Para quando chegar a 100%
-                if (vagasDisponiveis === 0) {
+                if (disponiveis === 0) {
                     document.querySelector('.text-center.text-gray-600.text-sm.mt-4 p').innerHTML = 
-                        'Todas as vagas foram <strong class="text-red-600">PREENCHIDAS</strong>!';
+                        'Todos os cadastros foram <strong class="text-red-600">REALIZADOS</strong>!';
                 }
             }
         }, 2000); // A cada 2 segundos
