@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Aprovado - Programa Voa Brasil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Rawline', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .header-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .header-btn:hover {
+            background-color: #e5e7eb;
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, #278744 0%, #2a9d51 100%);
+            padding: 16px 48px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(39, 135, 68, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 6px 20px rgba(39, 135, 68, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(39, 135, 68, 0.5);
+            }
+            100% {
+                box-shadow: 0 6px 20px rgba(39, 135, 68, 0.3);
+            }
+        }
+        
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 135, 68, 0.5);
+        }
+        
+        .countdown-timer {
+            font-size: 48px;
+            font-weight: bold;
+            color: #dc2626;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .approval-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px solid #22c55e;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .warning-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .footer-expand-btn {
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .footer-expand-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: bounce-in 1s ease-out;
+        }
+        
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-white shadow-sm">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+            <div class="flex items-center space-x-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo" class="h-8">
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="header-btn" aria-label="Acessibilidade">
+                    <i class="fas fa-palette" style="color: #1451B4;"></i>
+                </span>
+                <i class="fas fa-adjust mx-1" style="color: #1451B4;" aria-hidden="true"></i>
+                <span class="header-btn" aria-label="Aplicativos">
+                    <i class="fas fa-th" style="color: #1451B4;"></i>
+                </span>
+                <span id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-base ml-2">
+                    <i class="fas fa-user mr-2"></i>
+                    <span id="user-menu-text">Entrar</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Title Bar -->
+        <div class="flex justify-between items-center px-4 py-2 border-b border-gray-300">
+            <div class="flex items-center flex-1 min-w-0">
+                <span class="header-btn flex-shrink-0" aria-label="Menu lateral">
+                    <i class="fas fa-bars mr-2" style="color: #1451B4;"></i>
+                </span>
+                <span class="text-gray-800 text-sm font-medium truncate">Ministério dos Transportes</span>
+            </div>
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <span class="header-btn" aria-label="Busca por voz">
+                    <i class="fas fa-microphone" style="color: #1451B4;"></i>
+                </span>
+                <span class="header-btn" aria-label="Pesquisar">
+                    <i class="fas fa-search" style="color: #1451B4;"></i>
+                </span>
+            </div>
+        </div>
+
+        <!-- Search Bar (hidden by default) -->
+        <div id="search-bar" class="hidden bg-white border-b border-gray-300 px-4 py-3">
+            <div class="flex items-center max-w-md mx-auto">
+                <div class="relative flex-1">
+                    <input type="text" 
+                           id="header-search-input" 
+                           placeholder="Buscar programas, vagas, ministérios..." 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200">
+                    <span class="absolute right-2 top-2 text-blue-600">
+                        <i class="fas fa-search"></i>
+                    </span>
+                </div>
+                <span class="ml-3 text-gray-500">
+                    <i class="fas fa-times"></i>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content py-8">
+        <div class="max-w-2xl mx-auto px-4">
+            <!-- Approval Card -->
+            <div class="approval-card">
+                <div class="success-icon">
+                    <i class="fas fa-check text-white text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-green-800 mb-4">Cadastro Aprovado</h1>
+                <p class="text-lg text-green-700 mb-6 leading-relaxed">
+                    <strong>Parabéns!</strong> Seu cadastro foi aprovado. Para concluir o processo, é necessário efetuar o pagamento da Taxa de Adesão para registro no sistema da Agência Nacional de Aviação Civil (ANAC). Após o registro, você terá acesso às passagens com desconto.
+                </p>
+                <div class="text-center">
+                    <h2 class="text-xl font-semibold text-green-800 mb-2">Finalize seu cadastro</h2>
+                    <p class="text-lg font-medium text-green-700">Voa Brasil - Programa Nacional de Transporte Aéreo Social</p>
+                </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center mb-6">
+                <div class="countdown-timer" id="countdown">10:00</div>
+                <p class="text-gray-600 text-sm">Tempo restante para finalizar</p>
+            </div>
+
+            <!-- Warning Card -->
+            <div class="warning-card">
+                <h3 class="text-xl font-bold text-amber-800 mb-4 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-3 text-2xl"></i>
+                    Atenção: Sua Vaga no Programa Voa Brasil está reservada temporariamente.
+                </h3>
+                <div class="space-y-3 text-amber-800">
+                    <p class="font-medium">
+                        Finalize o processo antes que a sua vaga seja disponibilizada para outro candidato.
+                    </p>
+                    <p class="font-medium">
+                        <strong>Importante:</strong> O não cadastramento resultará na perda permanente do direito ao benefício e sua vaga será imediatamente liberada para outro candidato.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Payment Button -->
+            <div class="text-center">
+                <button class="pay-btn text-white" onclick="window.location.href='#'">
+                    PAGAR TAXA DE ADESÃO
+                </button>
+                <p class="text-gray-500 text-sm mt-4">Clique para finalizar seu cadastro no programa</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a1f44] text-white">
+        <div class="container mx-auto px-6 py-4">
+            <!-- Logo -->
+            <div class="py-6">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo showing gov.br in white text" class="w-32 brightness-0 invert">
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-600"></div>
+
+            <!-- Navigation Menu -->
+            <nav aria-label="Menu principal do rodapé">
+                <ul>
+                    <li class="py-3">
+                        <a href="#" class="text-sm hover:text-gray-300">MEC</a>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">EDUCAÇÃO BÁSICA</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Educação Básica">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ENSINO SUPERIOR</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Ensino Superior">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">PROGRAMAS EDUCACIONAIS</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Programas Educacionais">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ACESSO À INFORMAÇÃO</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Acesso à Informação">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">PARTICIPE</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Participe">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
+                        <span class="text-sm hover:text-gray-300">ASSUNTOS</span>
+                        <span class="footer-expand-btn" aria-label="Expandir seção Assuntos">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Additional Links -->
+            <div class="border-t border-gray-600 pt-4 mt-4">
+                <div class="flex flex-wrap justify-center space-x-6 text-xs">
+                    <a href="#" class="hover:text-gray-300">Órgãos do Governo</a>
+                    <a href="#" class="hover:text-gray-300">Acesso à Informação</a>
+                    <a href="#" class="hover:text-gray-300">Legislação</a>
+                    <a href="#" class="hover:text-gray-300">Acessibilidade</a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center text-xs text-gray-400 mt-6">
+                <p>Todo o conteúdo deste site está publicado sob a licença Creative Commons CC BY ND 3.0 Brasil.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user data from localStorage
+            try {
+                const userData = JSON.parse(localStorage.getItem('userData'));
+                if (userData && userData.DADOS && userData.DADOS.nome) {
+                    const firstName = userData.DADOS.nome.split(' ')[0];
+                    const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+                    document.getElementById('user-menu-text').textContent = formattedName;
+                }
+            } catch (error) {
+                console.log('Erro ao carregar dados do usuário:', error);
+            }
+            
+            // Countdown timer
+            let timeLeft = 10 * 60; // 10 minutes in seconds
+            const countdownElement = document.getElementById('countdown');
+            
+            function updateCountdown() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                countdownElement.textContent = formattedTime;
+                
+                if (timeLeft <= 0) {
+                    countdownElement.textContent = "00:00";
+                    countdownElement.style.color = "#dc2626";
+                    // Could redirect or show expired message
+                    clearInterval(timer);
+                    return;
+                }
+                
+                // Change color when time is running low (last 2 minutes)
+                if (timeLeft <= 120) {
+                    countdownElement.style.color = "#dc2626";
+                    countdownElement.style.animation = "pulse 1s infinite";
+                } else if (timeLeft <= 300) {
+                    countdownElement.style.color = "#f59e0b";
+                }
+                
+                timeLeft--;
+            }
+            
+            // Start countdown
+            updateCountdown();
+            const timer = setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
