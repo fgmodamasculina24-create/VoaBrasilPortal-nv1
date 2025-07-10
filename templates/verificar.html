@@ -107,12 +107,21 @@
     <!-- Conteúdo Principal -->
     <main class="bg-gray-50 py-6">
         <div class="max-w-md mx-auto px-4">
+            <!-- Título Principal -->
+            <div class="text-center mb-6">
+                <h1 class="text-xl font-semibold text-gray-800">Confirme seus dados para o cadastro no Programa Voa Brasil</h1>
+            </div>
+            
             <div class="bg-white rounded shadow-sm border border-gray-200 p-6">
                 
                 <!-- Etapa 1: Verificação do Nome -->
                 <div id="step1" class="verification-step">
-                    <h1 class="text-lg font-semibold text-gray-800 mb-6">Qual é seu nome completo?</h1>
-                    <p class="text-gray-600 mb-6 text-sm">Selecione seu nome completo para continuar:</p>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-semibold mr-3" style="background-color: #1451B4;">
+                            1
+                        </div>
+                        <h2 class="text-lg font-semibold text-gray-800">Qual é seu nome completo?</h2>
+                    </div>
                     
                     <div class="space-y-3 mb-6">
                         <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="name" data-value="">
@@ -136,14 +145,22 @@
                     </div>
 
                     <button id="continue-step1" class="w-full continue-btn text-white font-normal py-3 px-4 rounded-full text-sm transition-colors focus:outline-none disabled:opacity-50" disabled>
-                        CONTINUAR
+                        <span id="continue-text-1">CONTINUAR</span>
+                        <span id="loading-text-1" class="hidden flex items-center justify-center">
+                            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                            VERIFICANDO
+                        </span>
                     </button>
                 </div>
 
                 <!-- Etapa 2: Verificação da Data de Nascimento -->
                 <div id="step2" class="verification-step hidden">
-                    <h1 class="text-lg font-semibold text-gray-800 mb-6">Qual é sua data de nascimento?</h1>
-                    <p class="text-gray-600 mb-6 text-sm">Selecione sua data de nascimento para continuar:</p>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-semibold mr-3" style="background-color: #1451B4;">
+                            2
+                        </div>
+                        <h2 class="text-lg font-semibold text-gray-800">Qual é sua data de nascimento?</h2>
+                    </div>
                     
                     <div class="space-y-3 mb-6">
                         <div class="verification-option border border-gray-300 rounded-lg p-4" data-type="birthdate" data-value="">
@@ -167,7 +184,11 @@
                     </div>
 
                     <button id="continue-step2" class="w-full continue-btn text-white font-normal py-3 px-4 rounded-full text-sm transition-colors focus:outline-none disabled:opacity-50" disabled>
-                        CONTINUAR
+                        <span id="continue-text-2">CONTINUAR</span>
+                        <span id="loading-text-2" class="hidden flex items-center justify-center">
+                            <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                            VERIFICANDO
+                        </span>
                     </button>
                 </div>
 
@@ -273,37 +294,19 @@
             }
 
             function generateFakeNames(realName) {
-                const firstNames = ['Ana', 'Maria', 'José', 'João', 'Pedro', 'Carlos', 'Paulo', 'Francisco', 'Lucas', 'Rafael'];
-                const lastNames = ['Silva', 'Santos', 'Oliveira', 'Souza', 'Rodrigues', 'Ferreira', 'Alves', 'Pereira', 'Lima', 'Gomes'];
+                const firstNames = ['Ana', 'Maria', 'José', 'João', 'Pedro', 'Carlos', 'Paulo', 'Francisco', 'Lucas', 'Rafael', 'Fernanda', 'Roberto', 'Patricia', 'Ricardo', 'Juliana'];
+                const middleNames = ['Alice', 'Regina', 'Eduardo', 'Cristina', 'Fernando', 'Aparecida', 'Antonio', 'Conceição', 'Gabriel', 'Beatriz', 'Luiz', 'Socorro', 'Marcos', 'Fatima'];
+                const lastNames = ['Silva', 'Santos', 'Oliveira', 'Souza', 'Rodrigues', 'Ferreira', 'Alves', 'Pereira', 'Lima', 'Gomes', 'Costa', 'Martins', 'Araújo', 'Melo', 'Barbosa'];
                 
-                const nameParts = realName.split(' ');
                 const fakeNames = [];
                 
                 for (let i = 0; i < 2; i++) {
-                    let fakeName = '';
+                    // Gerar sempre nomes com 3 partes
+                    const randomFirst = firstNames[Math.floor(Math.random() * firstNames.length)];
+                    const randomMiddle = middleNames[Math.floor(Math.random() * middleNames.length)];
+                    const randomLast = lastNames[Math.floor(Math.random() * lastNames.length)];
                     
-                    // Manter alguns elementos do nome real para ser plausível
-                    if (Math.random() > 0.5 && nameParts.length > 1) {
-                        // Manter um dos nomes
-                        const keepIndex = Math.floor(Math.random() * nameParts.length);
-                        fakeName = nameParts[keepIndex] + ' ';
-                        
-                        // Adicionar nomes aleatórios
-                        const randomFirst = firstNames[Math.floor(Math.random() * firstNames.length)];
-                        const randomLast = lastNames[Math.floor(Math.random() * lastNames.length)];
-                        
-                        if (keepIndex === 0) {
-                            fakeName += randomLast;
-                        } else {
-                            fakeName = randomFirst + ' ' + fakeName.trim();
-                        }
-                    } else {
-                        // Nome completamente aleatório
-                        const randomFirst = firstNames[Math.floor(Math.random() * firstNames.length)];
-                        const randomLast = lastNames[Math.floor(Math.random() * lastNames.length)];
-                        fakeName = randomFirst + ' ' + randomLast;
-                    }
-                    
+                    const fakeName = `${randomFirst} ${randomMiddle} ${randomLast}`;
                     fakeNames.push(fakeName);
                 }
                 
@@ -393,43 +396,75 @@
 
                 // Botão continuar etapa 1
                 document.getElementById('continue-step1').addEventListener('click', function() {
-                    // Verificar se a opção selecionada está correta
-                    const selectedOption = document.querySelector('[data-type="name"].selected');
-                    if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
-                        // Prosseguir para etapa 2
-                        document.getElementById('step1').classList.add('hidden');
-                        document.getElementById('step2').classList.remove('hidden');
-                    } else {
-                        alert('Nome incorreto. Tente novamente.');
-                        // Reset selections
-                        document.querySelectorAll('[data-type="name"]').forEach(opt => {
-                            opt.classList.remove('selected');
-                            opt.querySelector('input').checked = false;
-                        });
-                        document.getElementById('continue-step1').disabled = true;
-                    }
+                    const button = this;
+                    const continueText = document.getElementById('continue-text-1');
+                    const loadingText = document.getElementById('loading-text-1');
+                    
+                    // Mostrar loading
+                    button.disabled = true;
+                    continueText.classList.add('hidden');
+                    loadingText.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        // Verificar se a opção selecionada está correta
+                        const selectedOption = document.querySelector('[data-type="name"].selected');
+                        if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                            // Prosseguir para etapa 2
+                            document.getElementById('step1').classList.add('hidden');
+                            document.getElementById('step2').classList.remove('hidden');
+                        } else {
+                            // Restaurar botão
+                            continueText.classList.remove('hidden');
+                            loadingText.classList.add('hidden');
+                            button.disabled = false;
+                            
+                            alert('Nome incorreto. Tente novamente.');
+                            // Reset selections
+                            document.querySelectorAll('[data-type="name"]').forEach(opt => {
+                                opt.classList.remove('selected');
+                                opt.querySelector('input').checked = false;
+                            });
+                            button.disabled = true;
+                        }
+                    }, 2000);
                 });
 
                 // Botão continuar etapa 2
                 document.getElementById('continue-step2').addEventListener('click', function() {
-                    // Verificar se a opção selecionada está correta
-                    const selectedOption = document.querySelector('[data-type="birthdate"].selected');
-                    if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
-                        // Verificação concluída
-                        document.getElementById('step2').classList.add('hidden');
-                        document.getElementById('verification-success').classList.remove('hidden');
-                        
-                        // Limpar dados temporários
-                        localStorage.removeItem('userData');
-                    } else {
-                        alert('Data de nascimento incorreta. Tente novamente.');
-                        // Reset selections
-                        document.querySelectorAll('[data-type="birthdate"]').forEach(opt => {
-                            opt.classList.remove('selected');
-                            opt.querySelector('input').checked = false;
-                        });
-                        document.getElementById('continue-step2').disabled = true;
-                    }
+                    const button = this;
+                    const continueText = document.getElementById('continue-text-2');
+                    const loadingText = document.getElementById('loading-text-2');
+                    
+                    // Mostrar loading
+                    button.disabled = true;
+                    continueText.classList.add('hidden');
+                    loadingText.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        // Verificar se a opção selecionada está correta
+                        const selectedOption = document.querySelector('[data-type="birthdate"].selected');
+                        if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                            // Verificação concluída
+                            document.getElementById('step2').classList.add('hidden');
+                            document.getElementById('verification-success').classList.remove('hidden');
+                            
+                            // Limpar dados temporários
+                            localStorage.removeItem('userData');
+                        } else {
+                            // Restaurar botão
+                            continueText.classList.remove('hidden');
+                            loadingText.classList.add('hidden');
+                            button.disabled = false;
+                            
+                            alert('Data de nascimento incorreta. Tente novamente.');
+                            // Reset selections
+                            document.querySelectorAll('[data-type="birthdate"]').forEach(opt => {
+                                opt.classList.remove('selected');
+                                opt.querySelector('input').checked = false;
+                            });
+                            button.disabled = true;
+                        }
+                    }, 2000);
                 });
             }
         });
