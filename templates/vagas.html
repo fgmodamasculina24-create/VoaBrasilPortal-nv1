@@ -16,10 +16,11 @@
     .progress-fill {
         height: 100%;
         border-radius: 20px;
-        background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+        background: linear-gradient(90deg, #1451B4 0%, #1040a0 100%);
         width: 0%;
-        transition: width 2s ease-in-out;
+        transition: width 2.5s ease-in-out;
         position: relative;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
     }
     
     .progress-fill::after {
@@ -29,20 +30,16 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(45deg, 
-            rgba(255,255,255,0.1) 25%, 
-            transparent 25%, 
-            transparent 50%, 
-            rgba(255,255,255,0.1) 50%, 
-            rgba(255,255,255,0.1) 75%, 
-            transparent 75%);
-        background-size: 20px 20px;
-        animation: move 1s linear infinite;
+        background: linear-gradient(90deg, 
+            rgba(255,255,255,0.0) 0%, 
+            rgba(255,255,255,0.2) 50%, 
+            rgba(255,255,255,0.0) 100%);
+        animation: shimmer 2s ease-in-out infinite;
     }
     
-    @keyframes move {
-        0% { background-position: 0 0; }
-        100% { background-position: 20px 0; }
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
     }
     
     .stats-card {
@@ -84,20 +81,17 @@
     }
     
     .welcome-text {
-        font-size: 2.5rem;
-        font-weight: 600;
-        background: linear-gradient(135deg, #1451B4 0%, #2563eb 50%, #3b82f6 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-bottom: 16px;
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: #1451B4;
+        margin-bottom: 8px;
     }
     
     .subtitle-text {
-        font-size: 1.5rem;
+        font-size: 1.1rem;
         color: #64748b;
         font-weight: 400;
-        margin-bottom: 40px;
+        margin-bottom: 32px;
     }
 </style>
 {% endblock %}
@@ -113,13 +107,13 @@
         </div>
         
         <!-- Progress Section -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
-            <h2 class="text-2xl font-medium text-gray-800 mb-6 text-center">Status das Vagas</h2>
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
+            <h2 class="text-xl font-medium text-gray-800 mb-6 text-center">Status das Vagas</h2>
             
             <div class="mb-6">
                 <div class="flex justify-between items-center mb-3">
-                    <span class="text-gray-700 font-medium">Vagas Preenchidas</span>
-                    <span class="text-2xl font-bold text-red-600" id="percentage">0%</span>
+                    <span class="text-gray-700 font-medium">Progresso de Preenchimento</span>
+                    <span class="text-xl font-bold text-blue-600" id="percentage">0%</span>
                 </div>
                 
                 <div class="progress-bar">
@@ -127,35 +121,33 @@
                 </div>
             </div>
             
-            <div class="text-center text-gray-600 text-sm">
-                <p>⚠️ Apenas <strong class="text-red-600">4% das vagas</strong> ainda estão disponíveis!</p>
-            </div>
-        </div>
-        
-        <!-- Statistics Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="stats-card text-center">
-                <div class="number-counter" id="total-counter">0</div>
-                <p class="text-gray-600 font-medium">Total de Cadastros</p>
+            <!-- Statistics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <div class="text-2xl font-bold text-blue-600" id="total-counter">0</div>
+                    <p class="text-gray-600 text-sm font-medium">Total de Cadastros</p>
+                </div>
+                
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <div class="text-2xl font-bold text-blue-600" id="filled-counter">0</div>
+                    <p class="text-gray-600 text-sm font-medium">Vagas Preenchidas</p>
+                </div>
+                
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <div class="text-2xl font-bold text-green-600" id="available-counter">0</div>
+                    <p class="text-gray-600 text-sm font-medium">Vagas Disponíveis</p>
+                </div>
             </div>
             
-            <div class="stats-card text-center">
-                <div class="number-counter text-red-600" id="filled-counter">0</div>
-                <p class="text-gray-600 font-medium">Vagas Preenchidas</p>
-            </div>
-            
-            <div class="stats-card text-center">
-                <div class="number-counter text-green-600" id="available-counter">0</div>
-                <p class="text-gray-600 font-medium">Vagas Disponíveis</p>
+            <div class="text-center text-gray-600 text-sm mt-4">
+                <p>Apenas <strong class="text-orange-600">4% das vagas</strong> ainda estão disponíveis</p>
             </div>
         </div>
         
         <!-- Call to Action -->
         <div class="text-center">
             <button onclick="window.location.href='/cadastro'" class="register-btn text-white focus:outline-none hover:scale-105 transition-transform">
-                <i class="fas fa-rocket mr-3"></i>
                 FAZER CADASTRO AGORA
-                <i class="fas fa-arrow-right ml-3"></i>
             </button>
             
             <p class="text-gray-500 text-sm mt-4">Não perca tempo! As vagas estão se esgotando rapidamente.</p>
@@ -186,27 +178,28 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('welcome-message').textContent = 'Olá, Participante!';
     }
     
-    // Dados das vagas
+    // Dados das vagas - lógica matemática real
     const totalCadastros = 3452750;
     const vagasTotal = 25000;
-    const vagasPreenchidas = Math.floor(vagasTotal * 0.96); // 96%
-    const vagasDisponiveis = vagasTotal - vagasPreenchidas;
+    const vagasPreenchidas = 24000; // 96% de 25000 = 24000
+    const vagasDisponiveis = 1000; // 25000 - 24000 = 1000
+    const percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100); // 96%
     
     // Animação da barra de progresso
     setTimeout(() => {
-        document.getElementById('progress-fill').style.width = '96%';
+        document.getElementById('progress-fill').style.width = percentualPreenchido + '%';
         
         // Animação do percentual
         let currentPercentage = 0;
-        const targetPercentage = 96;
         const percentageInterval = setInterval(() => {
             currentPercentage += 2;
             document.getElementById('percentage').textContent = currentPercentage + '%';
             
-            if (currentPercentage >= targetPercentage) {
+            if (currentPercentage >= percentualPreenchido) {
+                document.getElementById('percentage').textContent = percentualPreenchido + '%';
                 clearInterval(percentageInterval);
             }
-        }, 30);
+        }, 40);
     }, 500);
     
     // Animação dos contadores
