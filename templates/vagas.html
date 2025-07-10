@@ -122,20 +122,20 @@
             </div>
             
             <!-- Statistics Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                <div class="text-center p-4 bg-gray-50 rounded-lg">
-                    <div class="text-2xl font-bold text-blue-600" id="total-counter">0</div>
-                    <p class="text-gray-600 text-sm font-medium">Total de Cadastros</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
+                <div class="text-center p-3 bg-blue-50 rounded-lg border border-blue-100">
+                    <div class="text-lg font-bold text-blue-700" id="total-counter">0</div>
+                    <p class="text-blue-600 text-xs font-medium">Total de Cadastros</p>
                 </div>
                 
-                <div class="text-center p-4 bg-gray-50 rounded-lg">
-                    <div class="text-2xl font-bold text-blue-600" id="filled-counter">0</div>
-                    <p class="text-gray-600 text-sm font-medium">Vagas Preenchidas</p>
+                <div class="text-center p-3 bg-red-50 rounded-lg border border-red-100">
+                    <div class="text-lg font-bold text-red-700" id="filled-counter">0</div>
+                    <p class="text-red-600 text-xs font-medium">Vagas Preenchidas</p>
                 </div>
                 
-                <div class="text-center p-4 bg-gray-50 rounded-lg">
-                    <div class="text-2xl font-bold text-green-600" id="available-counter">0</div>
-                    <p class="text-gray-600 text-sm font-medium">Vagas Disponíveis</p>
+                <div class="text-center p-3 bg-green-50 rounded-lg border border-green-100">
+                    <div class="text-lg font-bold text-green-700" id="available-counter">0</div>
+                    <p class="text-green-600 text-xs font-medium">Vagas Disponíveis</p>
                 </div>
             </div>
             
@@ -178,12 +178,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('welcome-message').textContent = 'Olá, Participante!';
     }
     
-    // Dados das vagas - lógica matemática real
+    // Dados das vagas - lógica matemática correta
     const totalCadastros = 3452750;
     const vagasTotal = 25000;
-    const vagasPreenchidas = 24000; // 96% de 25000 = 24000
-    const vagasDisponiveis = 1000; // 25000 - 24000 = 1000
-    const percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100); // 96%
+    let vagasPreenchidas = 24000; // Inicialmente 96% de 25000 = 24000
+    let vagasDisponiveis = vagasTotal - vagasPreenchidas; // 25000 - 24000 = 1000
+    let percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100); // 96%
     
     // Animação da barra de progresso
     setTimeout(() => {
@@ -229,6 +229,37 @@ document.addEventListener('DOMContentLoaded', function() {
         animateCounter('filled-counter', vagasPreenchidas, 2000);
         animateCounter('available-counter', vagasDisponiveis, 1500);
     }, 1000);
+    
+    // Simulação em tempo real de vagas sendo preenchidas
+    setTimeout(() => {
+        setInterval(() => {
+            if (vagasDisponiveis > 0) {
+                // Aumenta entre 1 e 4 vagas preenchidas
+                const novasVagas = Math.floor(Math.random() * 4) + 1;
+                const vagasParaPreencher = Math.min(novasVagas, vagasDisponiveis);
+                
+                vagasPreenchidas += vagasParaPreencher;
+                vagasDisponiveis -= vagasParaPreencher;
+                
+                // Atualiza percentual
+                percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100);
+                
+                // Atualiza display dos números
+                document.getElementById('filled-counter').textContent = vagasPreenchidas.toLocaleString('pt-BR');
+                document.getElementById('available-counter').textContent = vagasDisponiveis.toLocaleString('pt-BR');
+                document.getElementById('percentage').textContent = percentualPreenchido + '%';
+                
+                // Atualiza barra de progresso
+                document.getElementById('progress-fill').style.width = percentualPreenchido + '%';
+                
+                // Para quando chegar a 100%
+                if (vagasDisponiveis === 0) {
+                    document.querySelector('.text-center.text-gray-600.text-sm.mt-4 p').innerHTML = 
+                        'Todas as vagas foram <strong class="text-red-600">PREENCHIDAS</strong>!';
+                }
+            }
+        }, 2000); // A cada 2 segundos
+    }, 5000); // Começa após 5 segundos
 });
 </script>
 {% endblock %}
