@@ -109,6 +109,10 @@ def consulta_cpf(cpf):
 def verificar():
     return render_template('verificar.html')
 
+@app.route('/informacoes')
+def informacoes():
+    return render_template('informacoes.html')
+
 @app.route('/api/share/<platform>')
 def share_api(platform):
     """API endpoint for social sharing"""
