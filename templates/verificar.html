@@ -472,8 +472,8 @@
                             // Mostrar popup de sucesso
                             document.getElementById('success-popup').classList.remove('hidden');
                             
-                            // Limpar dados temporários
-                            localStorage.removeItem('userData');
+                            // Manter dados do usuário para próxima página
+                            // localStorage.removeItem('userData'); // Remover depois da página de informações
                         } else {
                             // Restaurar botão
                             continueText.classList.remove('hidden');
