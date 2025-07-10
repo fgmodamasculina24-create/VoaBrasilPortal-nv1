@@ -45,15 +45,27 @@
     .step-number {
         background-color: #1451B4;
         color: white;
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 600;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+    
+    .step-title {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
-        font-weight: bold;
-        margin: 0 auto 20px;
+        margin-bottom: 24px;
+    }
+    
+    .step-text {
+        margin-top: 32px;
     }
 </style>
 
@@ -63,13 +75,13 @@
         <!-- Etapa 1 - Programa Voa Brasil -->
         <div id="step1" class="step-container active bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
             <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center justify-center">
-                    <span class="step-number mr-4">1</span>
-                    Programa Voa Brasil
-                </h2>
-                <img src="https://i.ibb.co/jzPF8jS/CPF.png" alt="Programa Voa Brasil" class="step-image mb-6">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Programa Voa Brasil</h2>
+                </div>
+                <img src="https://i.ibb.co/jzPF8jS/CPF.png" alt="Programa Voa Brasil" class="step-image">
                 
-                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                <div class="step-text text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
                         O Voa Brasil é o primeiro programa de inclusão social da aviação brasileira, criado para tornar o transporte aéreo mais acessível e democrático no país.
                     </p>
@@ -87,13 +99,13 @@
         <!-- Etapa 2 - Acesso ao Benefício -->
         <div id="step2" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
             <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center justify-center">
-                    <span class="step-number mr-4">2</span>
-                    Acesso ao Benefício
-                </h2>
-                <img src="https://i.ibb.co/09FZmB5/CPF-1.png" alt="Acesso ao Benefício" class="step-image mb-6">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Acesso ao Benefício</h2>
+                </div>
+                <img src="https://i.ibb.co/09FZmB5/CPF-1.png" alt="Acesso ao Benefício" class="step-image">
                 
-                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                <div class="step-text text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
                         Após concluir o cadastro e a validação de dados, o cidadão recebe acesso direto ao sistema oficial do Voa Brasil.
                     </p>
@@ -114,13 +126,13 @@
         <!-- Etapa 3 - Consulta e Emissão das Passagens -->
         <div id="step3" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
             <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center justify-center">
-                    <span class="step-number mr-4">3</span>
-                    Consulta e Emissão das Passagens
-                </h2>
-                <img src="https://i.ibb.co/ns9dWXm/CPF-2.png" alt="Consulta e Emissão das Passagens" class="step-image mb-6">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Consulta e Emissão das Passagens</h2>
+                </div>
+                <img src="https://i.ibb.co/ns9dWXm/CPF-2.png" alt="Consulta e Emissão das Passagens" class="step-image">
                 
-                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                <div class="step-text text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
                         Dentro do aplicativo, o usuário poderá consultar as rotas disponíveis, datas e horários dos voos promocionais em tempo real.
                     </p>
@@ -157,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
             headerButtons.forEach(button => {
                 const textElement = button.querySelector('.account-text');
                 if (textElement && textElement.textContent.includes('Entrar')) {
-                    textElement.innerHTML = `<i class="fas fa-user mr-2"></i>${formattedName}`;
+                    textElement.textContent = formattedName;
                 }
             });
             
@@ -165,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const allElements = document.querySelectorAll('*');
             allElements.forEach(element => {
                 if (element.textContent && element.textContent.trim() === 'Entrar' && element.children.length === 0) {
-                    element.innerHTML = `<i class="fas fa-user mr-2"></i>${formattedName}`;
+                    element.textContent = formattedName;
                 }
             });
         }
