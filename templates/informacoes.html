@@ -165,19 +165,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
             
             // Procurar pelo botão "Entrar" no header e substituir
-            const headerButtons = document.querySelectorAll('#account-btn');
-            headerButtons.forEach(button => {
-                const textElement = button.querySelector('.account-text');
-                if (textElement && textElement.textContent.includes('Entrar')) {
-                    textElement.textContent = formattedName;
-                }
-            });
+            const userMenuText = document.querySelector('#user-menu-text');
+            if (userMenuText && userMenuText.textContent.includes('Entrar')) {
+                userMenuText.textContent = formattedName;
+                userMenuText.style.fontWeight = 'normal';
+            }
             
             // Fallback: procurar por qualquer elemento com texto "Entrar"
             const allElements = document.querySelectorAll('*');
             allElements.forEach(element => {
                 if (element.textContent && element.textContent.trim() === 'Entrar' && element.children.length === 0) {
                     element.textContent = formattedName;
+                    element.style.fontWeight = 'normal';
                 }
             });
         }
