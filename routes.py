@@ -117,6 +117,8 @@ def informacoes():
 def vagas():
     return render_template('vagas.html')
 
+
+
 @app.route('/api/share/<platform>')
 def share_api(platform):
     """API endpoint for social sharing"""
