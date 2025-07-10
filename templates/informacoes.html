@@ -4,6 +4,10 @@
 
 {% block content %}
 <style>
+    body {
+        font-family: 'rawline', sans-serif;
+    }
+    
     .step-container {
         opacity: 0;
         transform: translateX(50px);
@@ -18,6 +22,7 @@
     .advance-btn {
         background-color: #1451B4;
         transition: all 0.3s ease;
+        min-width: 200px;
     }
     
     .advance-btn:hover {
@@ -32,6 +37,22 @@
         height: auto;
         margin: 0 auto;
         display: block;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-number {
+        background-color: #1451B4;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 0 auto 20px;
     }
 </style>
 
@@ -41,9 +62,9 @@
         <!-- Etapa 1 - Programa Voa Brasil -->
         <div id="step1" class="step-container active bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
             <div class="mb-8">
+                <div class="step-number">1</div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Programa Voa Brasil</h2>
                 <img src="https://i.ibb.co/jzPF8jS/CPF.png" alt="Programa Voa Brasil" class="step-image mb-6">
-                
-                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 1 – Programa Voa Brasil</h2>
                 
                 <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
@@ -63,9 +84,9 @@
         <!-- Etapa 2 - Acesso ao Benefício -->
         <div id="step2" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
             <div class="mb-8">
+                <div class="step-number">2</div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Acesso ao Benefício</h2>
                 <img src="https://i.ibb.co/09FZmB5/CPF-1.png" alt="Acesso ao Benefício" class="step-image mb-6">
-                
-                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 2 – Acesso ao Benefício</h2>
                 
                 <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
@@ -88,9 +109,9 @@
         <!-- Etapa 3 - Consulta e Emissão das Passagens -->
         <div id="step3" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
             <div class="mb-8">
+                <div class="step-number">3</div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Consulta e Emissão das Passagens</h2>
                 <img src="https://i.ibb.co/ns9dWXm/CPF-2.png" alt="Consulta e Emissão das Passagens" class="step-image mb-6">
-                
-                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 3 – Consulta e Emissão das Passagens</h2>
                 
                 <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
                     <p class="mb-4">
@@ -116,6 +137,25 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     let currentStep = 1;
+    
+    // Atualizar nome do usuário no header
+    try {
+        const userData = JSON.parse(localStorage.getItem('userData'));
+        if (userData && userData.DADOS && userData.DADOS.nome) {
+            const firstName = userData.DADOS.nome.split(' ')[0];
+            const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+            
+            // Procurar pelo elemento "Entrar" no header e substituir
+            const headerLinks = document.querySelectorAll('header a');
+            headerLinks.forEach(link => {
+                if (link.textContent.includes('Entrar')) {
+                    link.innerHTML = `<i class="fas fa-user mr-2"></i>${formattedName}`;
+                }
+            });
+        }
+    } catch (error) {
+        console.log('Erro ao carregar dados do usuário:', error);
+    }
     
     // Função para avançar para próxima etapa
     function advanceStep(nextStep) {
