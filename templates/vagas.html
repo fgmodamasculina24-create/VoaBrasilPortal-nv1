@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Vagas Disponíveis - Programa Voa Brasil{% endblock %}
+
+{% block head %}
+<style>
+    .progress-bar {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        height: 40px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .progress-fill {
+        height: 100%;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+        width: 0%;
+        transition: width 2s ease-in-out;
+        position: relative;
+    }
+    
+    .progress-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, 
+            rgba(255,255,255,0.1) 25%, 
+            transparent 25%, 
+            transparent 50%, 
+            rgba(255,255,255,0.1) 50%, 
+            rgba(255,255,255,0.1) 75%, 
+            transparent 75%);
+        background-size: 20px 20px;
+        animation: move 1s linear infinite;
+    }
+    
+    @keyframes move {
+        0% { background-position: 0 0; }
+        100% { background-position: 20px 0; }
+    }
+    
+    .stats-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .number-counter {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1451B4;
+        font-family: 'Rawline', system-ui, sans-serif;
+    }
+    
+    .register-btn {
+        background-color: #1451B4;
+        transition: all 0.3s ease;
+        min-width: 300px;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0 6px 12px rgba(20, 81, 180, 0.3);
+    }
+    
+    .register-btn:hover {
+        background-color: #1040a0;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(20, 81, 180, 0.4);
+    }
+    
+    .welcome-text {
+        font-size: 2.5rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #1451B4 0%, #2563eb 50%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+    }
+    
+    .subtitle-text {
+        font-size: 1.5rem;
+        color: #64748b;
+        font-weight: 400;
+        margin-bottom: 40px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-6xl mx-auto px-4">
+        
+        <!-- Welcome Section -->
+        <div class="text-center mb-12">
+            <h1 class="welcome-text" id="welcome-message">Olá, Carregando...</h1>
+            <p class="subtitle-text">Bem-vindo(a) ao Programa Voa Brasil</p>
+        </div>
+        
+        <!-- Progress Section -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+            <h2 class="text-2xl font-medium text-gray-800 mb-6 text-center">Status das Vagas</h2>
+            
+            <div class="mb-6">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-gray-700 font-medium">Vagas Preenchidas</span>
+                    <span class="text-2xl font-bold text-red-600" id="percentage">0%</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="text-center text-gray-600 text-sm">
+                <p>⚠️ Apenas <strong class="text-red-600">4% das vagas</strong> ainda estão disponíveis!</p>
+            </div>
+        </div>
+        
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats-card text-center">
+                <div class="number-counter" id="total-counter">0</div>
+                <p class="text-gray-600 font-medium">Total de Cadastros</p>
+            </div>
+            
+            <div class="stats-card text-center">
+                <div class="number-counter text-red-600" id="filled-counter">0</div>
+                <p class="text-gray-600 font-medium">Vagas Preenchidas</p>
+            </div>
+            
+            <div class="stats-card text-center">
+                <div class="number-counter text-green-600" id="available-counter">0</div>
+                <p class="text-gray-600 font-medium">Vagas Disponíveis</p>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="text-center">
+            <button onclick="window.location.href='/cadastro'" class="register-btn text-white focus:outline-none hover:scale-105 transition-transform">
+                <i class="fas fa-rocket mr-3"></i>
+                FAZER CADASTRO AGORA
+                <i class="fas fa-arrow-right ml-3"></i>
+            </button>
+            
+            <p class="text-gray-500 text-sm mt-4">Não perca tempo! As vagas estão se esgotando rapidamente.</p>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Carregar nome do usuário
+    try {
+        const userData = JSON.parse(localStorage.getItem('userData'));
+        if (userData && userData.DADOS && userData.DADOS.nome) {
+            const firstName = userData.DADOS.nome.split(' ')[0];
+            const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+            document.getElementById('welcome-message').textContent = `Olá, ${formattedName}!`;
+            
+            // Atualizar nome no header
+            const userMenuText = document.querySelector('#user-menu-text');
+            if (userMenuText && userMenuText.textContent.includes('Entrar')) {
+                userMenuText.textContent = formattedName;
+                userMenuText.style.fontWeight = 'normal';
+            }
+        }
+    } catch (error) {
+        console.log('Erro ao carregar dados do usuário:', error);
+        document.getElementById('welcome-message').textContent = 'Olá, Participante!';
+    }
+    
+    // Dados das vagas
+    const totalCadastros = 3452750;
+    const vagasTotal = 25000;
+    const vagasPreenchidas = Math.floor(vagasTotal * 0.96); // 96%
+    const vagasDisponiveis = vagasTotal - vagasPreenchidas;
+    
+    // Animação da barra de progresso
+    setTimeout(() => {
+        document.getElementById('progress-fill').style.width = '96%';
+        
+        // Animação do percentual
+        let currentPercentage = 0;
+        const targetPercentage = 96;
+        const percentageInterval = setInterval(() => {
+            currentPercentage += 2;
+            document.getElementById('percentage').textContent = currentPercentage + '%';
+            
+            if (currentPercentage >= targetPercentage) {
+                clearInterval(percentageInterval);
+            }
+        }, 30);
+    }, 500);
+    
+    // Animação dos contadores
+    function animateCounter(elementId, targetValue, duration = 2000) {
+        const element = document.getElementById(elementId);
+        const increment = targetValue / (duration / 50);
+        let currentValue = 0;
+        
+        const timer = setInterval(() => {
+            currentValue += increment;
+            if (currentValue >= targetValue) {
+                currentValue = targetValue;
+                clearInterval(timer);
+            }
+            
+            if (targetValue >= 1000) {
+                element.textContent = Math.floor(currentValue).toLocaleString('pt-BR');
+            } else {
+                element.textContent = Math.floor(currentValue);
+            }
+        }, 50);
+    }
+    
+    // Iniciar animações dos contadores após 1 segundo
+    setTimeout(() => {
+        animateCounter('total-counter', totalCadastros, 2500);
+        animateCounter('filled-counter', vagasPreenchidas, 2000);
+        animateCounter('available-counter', vagasDisponiveis, 1500);
+    }, 1000);
+});
+</script>
+{% endblock %}
