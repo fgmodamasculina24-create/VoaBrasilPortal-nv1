@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Informações - Programa Voa Brasil{% endblock %}
+
+{% block content %}
+<style>
+    .step-container {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.5s ease-in-out;
+    }
+    
+    .step-container.active {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .advance-btn {
+        background-color: #1451B4;
+        transition: all 0.3s ease;
+    }
+    
+    .advance-btn:hover {
+        background-color: #0f3d8c;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(20, 81, 180, 0.3);
+    }
+    
+    .step-image {
+        max-width: 300px;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+    }
+</style>
+
+<main class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        
+        <!-- Etapa 1 - Programa Voa Brasil -->
+        <div id="step1" class="step-container active bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
+            <div class="mb-8">
+                <img src="https://i.ibb.co/jzPF8jS/CPF.png" alt="Programa Voa Brasil" class="step-image mb-6">
+                
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 1 – Programa Voa Brasil</h2>
+                
+                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                    <p class="mb-4">
+                        O Voa Brasil é o primeiro programa de inclusão social da aviação brasileira, criado para tornar o transporte aéreo mais acessível e democrático no país.
+                    </p>
+                    <p>
+                        Com ele, cidadãos de todo o Brasil poderão realizar até 4 viagens por ano com valor fixo de R$ 200 por passagem, além de levar um acompanhante em cada trecho, tudo por meio do aplicativo oficial do programa.
+                    </p>
+                </div>
+            </div>
+            
+            <button id="advance1" class="advance-btn text-white font-normal py-3 px-8 rounded-full text-sm focus:outline-none">
+                AVANÇAR
+            </button>
+        </div>
+
+        <!-- Etapa 2 - Acesso ao Benefício -->
+        <div id="step2" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
+            <div class="mb-8">
+                <img src="https://i.ibb.co/09FZmB5/CPF-1.png" alt="Acesso ao Benefício" class="step-image mb-6">
+                
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 2 – Acesso ao Benefício</h2>
+                
+                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                    <p class="mb-4">
+                        Após concluir o cadastro e a validação de dados, o cidadão recebe acesso direto ao sistema oficial do Voa Brasil.
+                    </p>
+                    <p class="mb-4">
+                        No sistema, é possível buscar voos com preço social, selecionar datas, destinos e confirmar a compra com o valor fixo de R$ 200, sem variação por horário ou companhia aérea.
+                    </p>
+                    <p>
+                        O acesso ao sistema é liberado apenas após a finalização da inscrição e validação do CPF.
+                    </p>
+                </div>
+            </div>
+            
+            <button id="advance2" class="advance-btn text-white font-normal py-3 px-8 rounded-full text-sm focus:outline-none">
+                AVANÇAR
+            </button>
+        </div>
+
+        <!-- Etapa 3 - Consulta e Emissão das Passagens -->
+        <div id="step3" class="step-container bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center hidden">
+            <div class="mb-8">
+                <img src="https://i.ibb.co/ns9dWXm/CPF-2.png" alt="Consulta e Emissão das Passagens" class="step-image mb-6">
+                
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Etapa 3 – Consulta e Emissão das Passagens</h2>
+                
+                <div class="text-gray-700 text-base leading-relaxed max-w-3xl mx-auto">
+                    <p class="mb-4">
+                        Dentro do aplicativo, o usuário poderá consultar as rotas disponíveis, datas e horários dos voos promocionais em tempo real.
+                    </p>
+                    <p class="mb-4">
+                        O programa garante até 4 passagens por ano, todas com valor fixo, e o sistema ainda permite a inclusão de um acompanhante por viagem, sem custo adicional.
+                    </p>
+                    <p>
+                        A consulta é simples e rápida — e a compra pode ser feita diretamente pelo app, com emissão digital da passagem em poucos cliques.
+                    </p>
+                </div>
+            </div>
+            
+            <button onclick="window.location.href='/cadastro'" class="advance-btn text-white font-normal py-3 px-8 rounded-full text-sm focus:outline-none">
+                FINALIZAR CADASTRO
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentStep = 1;
+    
+    // Função para avançar para próxima etapa
+    function advanceStep(nextStep) {
+        const currentStepEl = document.getElementById(`step${currentStep}`);
+        const nextStepEl = document.getElementById(`step${nextStep}`);
+        
+        // Animar saída da etapa atual
+        currentStepEl.classList.remove('active');
+        
+        setTimeout(() => {
+            // Esconder etapa atual e mostrar próxima
+            currentStepEl.classList.add('hidden');
+            nextStepEl.classList.remove('hidden');
+            
+            // Animar entrada da próxima etapa
+            setTimeout(() => {
+                nextStepEl.classList.add('active');
+            }, 50);
+            
+            currentStep = nextStep;
+        }, 300);
+    }
+    
+    // Event listeners para botões de avançar
+    document.getElementById('advance1').addEventListener('click', function() {
+        advanceStep(2);
+    });
+    
+    document.getElementById('advance2').addEventListener('click', function() {
+        advanceStep(3);
+    });
+});
+</script>
+{% endblock %}
