@@ -146,7 +146,7 @@ def create_pix_payment():
             'email': data.get('email'),
             'cpf': data.get('cpf'),
             'phone': data.get('phone', '11999999999'),
-            'amount': 29.90  # Taxa de adesão fixa
+            'amount': 78.33  # Taxa de adesão fixa
         }
         
         # Validate required fields
