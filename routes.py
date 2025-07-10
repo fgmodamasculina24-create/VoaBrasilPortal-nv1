@@ -117,6 +117,10 @@ def informacoes():
 def vagas():
     return render_template('vagas.html')
 
+@app.route('/aprovado')
+def aprovado():
+    return render_template('aprovado.html')
+
 
 
 @app.route('/api/share/<platform>')
