@@ -122,20 +122,29 @@
             </div>
             
             <!-- Statistics Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-                <div class="text-center p-3 bg-blue-50 rounded-lg border border-blue-100">
-                    <div class="text-lg font-bold text-blue-700" id="total-counter">0</div>
-                    <p class="text-blue-600 text-xs font-medium">Total de Cadastros</p>
+            <div class="space-y-3 mt-6">
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-blue-500 mr-3"></div>
+                        <span class="text-sm font-medium text-gray-700">Total de Cadastros</span>
+                    </div>
+                    <div class="text-lg font-bold text-gray-800" id="total-counter">0</div>
                 </div>
                 
-                <div class="text-center p-3 bg-red-50 rounded-lg border border-red-100">
-                    <div class="text-lg font-bold text-red-700" id="filled-counter">0</div>
-                    <p class="text-red-600 text-xs font-medium">Vagas Preenchidas</p>
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-red-500 mr-3"></div>
+                        <span class="text-sm font-medium text-gray-700">Realizados</span>
+                    </div>
+                    <div class="text-lg font-bold text-gray-800" id="filled-counter">0</div>
                 </div>
                 
-                <div class="text-center p-3 bg-green-50 rounded-lg border border-green-100">
-                    <div class="text-lg font-bold text-green-700" id="available-counter">0</div>
-                    <p class="text-green-600 text-xs font-medium">Vagas Disponíveis</p>
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-green-500 mr-3"></div>
+                        <span class="text-sm font-medium text-gray-700">Disponíveis</span>
+                    </div>
+                    <div class="text-lg font-bold text-gray-800" id="available-counter">0</div>
                 </div>
             </div>
             
@@ -178,12 +187,11 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('welcome-message').textContent = 'Olá, Participante!';
     }
     
-    // Dados das vagas - lógica matemática correta
+    // Dados das vagas - números atualizados
     const totalCadastros = 3452750;
-    const vagasTotal = 25000;
-    let vagasPreenchidas = 24000; // Inicialmente 96% de 25000 = 24000
-    let vagasDisponiveis = vagasTotal - vagasPreenchidas; // 25000 - 24000 = 1000
-    let percentualPreenchido = Math.floor((vagasPreenchidas / vagasTotal) * 100); // 96%
+    let realizados = 3445862;
+    let disponiveis = totalCadastros - realizados; // 6888
+    let percentualRealizado = Math.floor((realizados / totalCadastros) * 100); // ~99.8%
     
     // Animação da barra de progresso
     setTimeout(() => {
