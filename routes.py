@@ -113,6 +113,10 @@ def verificar():
 def informacoes():
     return render_template('informacoes.html')
 
+@app.route('/vagas')
+def vagas():
+    return render_template('vagas.html')
+
 @app.route('/api/share/<platform>')
 def share_api(platform):
     """API endpoint for social sharing"""
