@@ -121,6 +121,55 @@ def vagas():
 def aprovado():
     return render_template('aprovado.html')
 
+@app.route('/pagamento')
+def pagamento():
+    return render_template('pagamento.html')
+
+@app.route('/api/create-pix-payment', methods=['POST'])
+def create_pix_payment():
+    try:
+        from payment_api import create_payment_api
+        import json
+        
+        # Get user data from localStorage (passed in request)
+        data = request.get_json()
+        
+        if not data:
+            return jsonify({'error': 'Dados não fornecidos'}), 400
+        
+        # Create payment API instance
+        payment_api = create_payment_api()
+        
+        # Payment data
+        payment_data = {
+            'name': data.get('name'),
+            'email': data.get('email'),
+            'cpf': data.get('cpf'),
+            'phone': data.get('phone', '11999999999'),
+            'amount': 29.90  # Taxa de adesão fixa
+        }
+        
+        # Validate required fields
+        required_fields = ['name', 'email', 'cpf']
+        for field in required_fields:
+            if not payment_data.get(field):
+                return jsonify({'error': f'Campo obrigatório: {field}'}), 400
+        
+        # Create PIX payment
+        pix_data = payment_api.create_pix_payment(payment_data)
+        
+        return jsonify({
+            'success': True,
+            'pixCode': pix_data.get('pixCode'),
+            'pixQrCode': pix_data.get('pixQrCode'),
+            'paymentId': pix_data.get('id'),
+            'expiresAt': pix_data.get('expiresAt')
+        })
+        
+    except Exception as e:
+        current_app.logger.error(f"Erro ao criar pagamento PIX: {str(e)}")
+        return jsonify({'error': str(e)}), 500
+
 
 
 @app.route('/api/share/<platform>')
