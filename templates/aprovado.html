@@ -55,29 +55,45 @@
         }
         
         .countdown-timer {
-            font-size: 48px;
-            font-weight: bold;
-            color: #dc2626;
+            font-size: 32px;
+            font-weight: 600;
+            color: #374151;
             text-align: center;
-            margin: 20px 0;
-            font-family: 'Courier New', monospace;
+            margin: 16px 0;
+            font-family: 'Rawline', monospace;
+            letter-spacing: 2px;
+            background: #f9fafb;
+            padding: 16px 24px;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+            display: inline-block;
         }
         
         .approval-card {
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-            border: 2px solid #22c55e;
-            border-radius: 12px;
-            padding: 32px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #22c55e;
+            border-radius: 4px;
+            padding: 24px;
             margin-bottom: 24px;
-            text-align: center;
         }
         
         .warning-card {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            border: 2px solid #f59e0b;
-            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #f3f4f6;
+            border-left: 4px solid #f59e0b;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .countdown-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
             padding: 24px;
             margin-bottom: 24px;
+            text-align: center;
         }
         
         .footer-expand-btn {
@@ -91,31 +107,9 @@
             background-color: rgba(255, 255, 255, 0.1);
         }
         
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            animation: bounce-in 1s ease-out;
-        }
-        
-        @keyframes bounce-in {
-            0% {
-                transform: scale(0);
-                opacity: 0;
-            }
-            50% {
-                transform: scale(1.1);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+        .breadcrumb-nav {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e5e7eb;
         }
     </style>
 </head>
@@ -176,6 +170,19 @@
                 </span>
             </div>
         </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav flex items-center px-4 py-3 text-sm" aria-label="Navegação estrutural">
+            <div class="flex flex-wrap items-center gap-1">
+                <a href="{{ url_for('index') }}" class="text-blue-700 hover:text-blue-800">
+                    <i class="fas fa-home"></i>
+                </a>
+                <span class="mx-1 text-gray-600">></span>
+                <a href="{{ url_for('lista_programas') }}" class="text-blue-700 hover:text-blue-800 text-xs">Lista de Programas</a>
+                <span class="mx-1 text-gray-600">></span>
+                <span class="text-gray-800 text-xs font-medium">Programa Voa Brasil</span>
+            </div>
+        </nav>
     </header>
 
     <!-- Main Content -->
@@ -183,38 +190,45 @@
         <div class="max-w-2xl mx-auto px-4">
             <!-- Approval Card -->
             <div class="approval-card">
-                <div class="success-icon">
-                    <i class="fas fa-check text-white text-3xl"></i>
-                </div>
-                <h1 class="text-3xl font-bold text-green-800 mb-4">Cadastro Aprovado</h1>
-                <p class="text-lg text-green-700 mb-6 leading-relaxed">
-                    <strong>Parabéns!</strong> Seu cadastro foi aprovado. Para concluir o processo, é necessário efetuar o pagamento da Taxa de Adesão para registro no sistema da Agência Nacional de Aviação Civil (ANAC). Após o registro, você terá acesso às passagens com desconto.
-                </p>
-                <div class="text-center">
-                    <h2 class="text-xl font-semibold text-green-800 mb-2">Finalize seu cadastro</h2>
-                    <p class="text-lg font-medium text-green-700">Voa Brasil - Programa Nacional de Transporte Aéreo Social</p>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-green-600 text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h1 class="text-xl font-semibold text-gray-900 mb-2">Cadastro Aprovado</h1>
+                        <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                            Seu cadastro foi aprovado. Para concluir o processo, é necessário efetuar o pagamento da Taxa de Adesão para registro no sistema da Agência Nacional de Aviação Civil (ANAC).
+                        </p>
+                        <div class="text-sm text-gray-600">
+                            <strong>Programa:</strong> Voa Brasil - Transporte Aéreo Social
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Countdown Timer -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center mb-6">
+            <div class="countdown-card">
+                <div class="text-sm text-gray-600 mb-2">Tempo restante para finalizar</div>
                 <div class="countdown-timer" id="countdown">10:00</div>
-                <p class="text-gray-600 text-sm">Tempo restante para finalizar</p>
             </div>
 
             <!-- Warning Card -->
             <div class="warning-card">
-                <h3 class="text-xl font-bold text-amber-800 mb-4 flex items-center">
-                    <i class="fas fa-exclamation-triangle mr-3 text-2xl"></i>
-                    Atenção: Sua Vaga no Programa Voa Brasil está reservada temporariamente.
-                </h3>
-                <div class="space-y-3 text-amber-800">
-                    <p class="font-medium">
-                        Finalize o processo antes que a sua vaga seja disponibilizada para outro candidato.
-                    </p>
-                    <p class="font-medium">
-                        <strong>Importante:</strong> O não cadastramento resultará na perda permanente do direito ao benefício e sua vaga será imediatamente liberada para outro candidato.
-                    </p>
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-amber-600 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-medium text-gray-900 mb-2">Vaga Reservada Temporariamente</h3>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <p>Finalize o processo antes que sua vaga seja disponibilizada para outro candidato.</p>
+                            <p><strong>Importante:</strong> O não cadastramento resultará na perda permanente do direito ao benefício.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -337,9 +351,12 @@
                 // Change color when time is running low (last 2 minutes)
                 if (timeLeft <= 120) {
                     countdownElement.style.color = "#dc2626";
-                    countdownElement.style.animation = "pulse 1s infinite";
+                    countdownElement.style.background = "#fee2e2";
+                    countdownElement.style.borderColor = "#fca5a5";
                 } else if (timeLeft <= 300) {
-                    countdownElement.style.color = "#f59e0b";
+                    countdownElement.style.color = "#d97706";
+                    countdownElement.style.background = "#fef3c7";
+                    countdownElement.style.borderColor = "#fcd34d";
                 }
                 
                 timeLeft--;
