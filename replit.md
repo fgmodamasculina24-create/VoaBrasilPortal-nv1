@@ -79,9 +79,19 @@ Preferred communication style: Simple, everyday language.
 - **Werkzeug**: Security utilities and WSGI handling
 
 ### Third-party Integrations
+- **Iron Pay API**: PIX payment processing with product_hash: x6tm5numsa, offer_hash: fmxacoizx9
 - **Clarity Analytics**: Microsoft Clarity for user behavior tracking
 - **Social Media APIs**: Sharing functionality for Facebook, Twitter, WhatsApp
 - **Government Branding**: Official gov.br styling and logos
+
+### Payment Gateway Integration (Updated 2025-08-07)
+- **Previous**: For4Payments API with secret key authentication
+- **Current**: Iron Pay API using IRONPAY_API_TOKEN authentication
+- **Key Changes**: 
+  - Uses transaction hash instead of ID for payment identification
+  - Configured specific product_hash and offer_hash for user's account
+  - Generates QR codes using qrcode library when not provided by API
+  - Maintains backward compatibility with existing frontend code
 
 ## Deployment Strategy
 
