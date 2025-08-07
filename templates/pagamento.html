@@ -3,82 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagamento PIX - Programa Voa Brasil</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <title>Guia de Recolhimento da União - Agentes de Apoio ao Conselho Tutelar</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
     <style>
         body {
-            font-family: 'Rawline', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f8f9fa;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .inter {
+            font-family: 'Inter', sans-serif;
         }
         
-        .header-btn {
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.2s;
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
         }
         
-        .header-btn:hover {
-            background-color: #e5e7eb;
-        }
-
-        .breadcrumb-nav {
-            background-color: #f8f9fa;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .payment-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        
-        .pix-code-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
-            padding: 16px 24px;
-            margin: 20px 0;
-            max-width: 100%;
-        }
-        
-        .qr-code-container {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
-            padding: 16px;
-            text-align: center;
-            margin: 20px 0;
-        }
-        
-        .copy-btn {
-            background: #1451B4;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            margin-top: 10px;
-            transition: background-color 0.3s;
-        }
-        
-        .copy-btn:hover {
-            background: #1040a0;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .loading-spinner {
-            border: 3px solid #f3f4f6;
-            border-top: 3px solid #1451B4;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1e40af;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 20px;
+            height: 20px;
             animation: spin 1s linear infinite;
-            margin: 20px auto;
         }
         
         @keyframes spin {
@@ -86,261 +39,196 @@
             100% { transform: rotate(360deg); }
         }
         
-        .error-card {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            border-left: 4px solid #ef4444;
-            border-radius: 4px;
-            padding: 20px;
-            margin-bottom: 24px;
+        .success-pulse {
+            animation: pulse 2s infinite;
         }
         
-        .success-icon {
-            width: 60px;
-            height: 60px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-        }
-        
-        .footer-expand-btn {
-            cursor: pointer;
-            padding: 4px;
-            border-radius: 4px;
-            transition: background-color 0.2s;
-        }
-        
-        .footer-expand-btn:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
         }
     </style>
 </head>
-<body>
-    <header class="bg-white shadow-sm">
-        <!-- Top Bar -->
-        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
-            <div class="flex items-center space-x-2">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo" class="h-8">
-            </div>
-            <div class="flex items-center space-x-2">
-                <span class="header-btn" aria-label="Acessibilidade">
-                    <i class="fas fa-palette" style="color: #1451B4;"></i>
-                </span>
-                <i class="fas fa-adjust mx-1" style="color: #1451B4;" aria-hidden="true"></i>
-                <span class="header-btn" aria-label="Aplicativos">
-                    <i class="fas fa-th" style="color: #1451B4;"></i>
-                </span>
-                <span id="user-menu-btn" class="bg-blue-700 text-white px-4 py-2 rounded-full flex items-center hover:bg-blue-800 transition-colors text-base ml-2">
-                    <i class="fas fa-user mr-2"></i>
-                    <span id="user-menu-text">Entrar</span>
-                </span>
+<body class="bg-[#fafbfc]">
+    <!-- Header -->
+    <div class="w-full bg-white border-b border-[#e5e7eb]">
+        <div class="max-w-sm mx-auto flex items-center pl-1 pr-2 py-2">
+            <img alt="Logo do Governo Federal com texto Pátria Amada Brasil, horizontal, fundo branco" 
+                 class="h-10 w-auto mr-3" 
+                 src="https://sites.ufpe.br/especializacao/wp-content/uploads/sites/11/2019/12/logo-patria-amada-brasil-horizontal.png" 
+                 style="max-width: 150px;"/>
+            <div>
+                <div class="text-[#222] text-[15px] font-medium leading-tight">
+                    Guia de Recolhimento da União
+                </div>
+                <div class="text-[#444] text-[12px] leading-tight">
+                    Mais Proteção • Agentes de Apoio ao Conselho Tutelar
+                </div>
             </div>
         </div>
-
-
-    </header>
+    </div>
 
     <!-- Main Content -->
-    <main class="main-content py-8">
-        <div class="max-w-2xl mx-auto px-4">
-            <!-- User Data Header -->
-            <div class="payment-card">
-                <h1 class="text-lg font-semibold text-gray-900 mb-4">Dados Pessoais</h1>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                        <label class="text-sm font-medium text-gray-600">Nome Completo</label>
-                        <p id="user-name" class="text-gray-900 font-medium">-</p>
+    <div class="max-w-sm mx-auto px-2 pt-4 pb-6">
+        <div class="text-center">
+            <div id="nome-usuario" class="text-[#222] text-[18px] font-medium mb-1">
+                Finalize sua inscrição
+            </div>
+            <div class="text-[#444] text-[14px] mb-4">
+                Última etapa para confirmar sua participação
+            </div>
+            <div class="text-[#888] text-[13px] mb-0.5">
+                Total para quitação
+            </div>
+            <div id="valor-pagamento" class="text-[#222] text-[36px] font-light mb-0.5 leading-none">
+                R$ 78,33
+            </div>
+            <div class="text-[#888] text-[13px] mb-3">
+                Quitação com Segurança Garantida.
+            </div>
+            <div class="flex justify-center mb-4">
+                <div class="border-l-2 border-[#e5e7eb] pl-2 text-left">
+                    <div class="text-[#444] text-[12px] font-medium">
+                        Garantia de comparecimento
                     </div>
-                    <div>
-                        <label class="text-sm font-medium text-gray-600">CPF</label>
-                        <p id="user-cpf" class="text-gray-900 font-medium">-</p>
-                    </div>
-                </div>
-                <div class="pt-3 border-t border-gray-200">
-                    <div class="text-lg font-semibold text-gray-900">
-                        Taxa de Adesão: <span class="text-green-600">R$ 78,33</span>
+                    <div class="text-[#888] text-[12px]">
+                        Valor devolvido integralmente após sua presença na prova
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Loading State -->
-            <div id="loading-container" class="payment-card text-center">
-                <div class="loading-spinner"></div>
-                <p class="text-gray-600 mt-4">Gerando código PIX...</p>
+        <!-- Loading State -->
+        <div id="loading-container" class="flex justify-center mb-4">
+            <div class="bg-white rounded-xl shadow p-4 text-center">
+                <div class="loading-spinner mx-auto mb-2"></div>
+                <div class="text-[#666] text-[14px]">Gerando código PIX...</div>
             </div>
+        </div>
 
-            <!-- Error State -->
-            <div id="error-container" class="error-card hidden">
-                <div class="flex items-start space-x-3">
-                    <div class="flex-shrink-0">
-                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
-                            <i class="fas fa-exclamation-triangle text-red-600 text-sm"></i>
-                        </div>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="text-base font-medium text-gray-900 mb-2">Erro ao Gerar PIX</h3>
-                        <p id="error-message" class="text-sm text-gray-700 mb-4"></p>
-                        <button onclick="generatePix()" class="copy-btn">
-                            <i class="fas fa-redo mr-2"></i>Tentar Novamente
-                        </button>
-                    </div>
+        <!-- Error State -->
+        <div id="error-container" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 mb-4">
+            <div class="text-center">
+                <div class="text-red-600 mb-2">
+                    <i class="fas fa-exclamation-triangle text-2xl"></i>
+                </div>
+                <div class="text-red-800 text-[14px] font-medium mb-2">Erro ao gerar PIX</div>
+                <div id="error-message" class="text-red-700 text-[12px] mb-3"></div>
+                <button onclick="generatePix()" class="bg-red-600 text-white px-4 py-2 rounded-lg text-[14px] hover:bg-red-700 transition-colors">
+                    <i class="fas fa-redo mr-2"></i>Tentar Novamente
+                </button>
+            </div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div id="qr-section" class="hidden flex justify-center mb-4">
+            <div class="bg-white rounded-xl shadow p-2">
+                <img id="qr-code-img" 
+                     alt="QR Code para pagamento PIX" 
+                     class="w-36 h-36 object-contain" 
+                     height="144" 
+                     width="144"/>
+            </div>
+        </div>
+
+        <!-- Payment Status -->
+        <div id="payment-status" class="hidden mb-4 text-center">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <div class="text-blue-800 text-[14px] font-medium mb-2">
+                    <i class="fas fa-clock mr-2"></i>Aguardando pagamento
+                </div>
+                <div class="text-blue-700 text-[12px]">
+                    Escaneie o código QR acima ou use o código PIX para pagar
                 </div>
             </div>
+        </div>
 
-            <!-- PIX Payment -->
-            <div id="pix-container" class="payment-card hidden">
-                <h2 class="text-lg font-semibold text-gray-900 mb-6 text-center">Pagamento PIX</h2>
-                
-                <!-- QR Code -->
-                <div class="qr-code-container">
-                    <h3 class="text-base font-medium text-gray-900 mb-3 text-center">QR Code PIX</h3>
-                    <div class="flex justify-center mb-3">
-                        <div id="qr-code-placeholder" class="text-gray-500 text-center">
-                            <i class="fas fa-qrcode text-5xl mb-2"></i>
-                            <p class="text-sm">QR Code será exibido aqui</p>
-                        </div>
-                        <img id="qr-code-image" class="hidden max-w-40 mx-auto" alt="QR Code PIX">
-                    </div>
-                    <p class="text-sm text-gray-600 text-center">Escaneie com o app do seu banco</p>
+        <!-- Success State -->
+        <div id="success-container" class="hidden mb-4 text-center">
+            <div class="bg-green-50 border border-green-200 rounded-xl p-4 success-pulse">
+                <div class="text-green-600 mb-2">
+                    <i class="fas fa-check-circle text-3xl"></i>
                 </div>
-
-                <!-- PIX Code -->
-                <div class="pix-code-card">
-                    <h3 class="text-base font-medium text-gray-900 mb-3 text-center">Código PIX</h3>
-                    <div class="bg-gray-50 border border-gray-200 rounded p-3 mb-4">
-                        <code id="pix-code" class="text-xs text-gray-800 break-all font-mono"></code>
-                    </div>
+                <div class="text-green-800 text-[16px] font-medium mb-2">Pagamento confirmado!</div>
+                <div class="text-green-700 text-[12px]">
+                    Sua inscrição foi processada com sucesso
                 </div>
+            </div>
+        </div>
 
-                <!-- Copy Button -->
-                <div class="text-center mb-6">
-                    <button onclick="copyPixCode()" class="copy-btn">
-                        <i class="fas fa-copy mr-2"></i>Copiar Código PIX
+        <!-- PIX Code Section -->
+        <div id="pix-code-section" class="hidden">
+            <div class="bg-white rounded-xl shadow p-4 mb-4">
+                <div class="text-[#222] text-[14px] font-medium mb-2 text-center">
+                    Código PIX
+                </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 mb-3">
+                    <code id="pix-code" class="text-[10px] text-gray-800 break-all font-mono block"></code>
+                </div>
+                <div class="text-center">
+                    <button onclick="copyPixCode()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-[14px] hover:bg-blue-700 transition-colors w-full">
+                        <i class="fas fa-copy mr-2"></i>Copiar código PIX
                     </button>
                 </div>
+            </div>
 
-                <!-- Instructions -->
-                <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h4 class="font-medium text-blue-900 mb-2">Instruções de Pagamento:</h4>
-                    <ol class="text-sm text-blue-800 space-y-1">
-                        <li>1. Abra o aplicativo do seu banco</li>
-                        <li>2. Escaneie o QR Code ou cole o código PIX</li>
-                        <li>3. Confirme o pagamento de <strong>R$ 78,33</strong></li>
-                        <li>4. Aguarde a confirmação automática</li>
-                    </ol>
+            <!-- Instructions -->
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <div class="text-blue-900 text-[14px] font-medium mb-2">
+                    <i class="fas fa-info-circle mr-2"></i>Como pagar:
+                </div>
+                <div class="text-blue-800 text-[12px] space-y-1">
+                    <div>1. Abra o app do seu banco</div>
+                    <div>2. Escaneie o QR Code ou cole o código PIX</div>
+                    <div>3. Confirme o pagamento de <strong>R$ 78,33</strong></div>
+                    <div>4. Aguarde a confirmação automática</div>
                 </div>
             </div>
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#0a1f44] text-white">
-        <div class="container mx-auto px-6 py-4">
-            <!-- Logo -->
-            <div class="py-6">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gov.br_logo.svg/1200px-Gov.br_logo.svg.png" alt="Government of Brazil logo showing gov.br in white text" class="w-32 brightness-0 invert">
-            </div>
-
-            <!-- Divider -->
-            <div class="border-t border-gray-600"></div>
-
-            <!-- Navigation Menu -->
-            <nav aria-label="Menu principal do rodapé">
-                <ul>
-                    <li class="py-3">
-                        <a href="#" class="text-sm hover:text-gray-300">MEC</a>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">EDUCAÇÃO BÁSICA</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Educação Básica">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">ENSINO SUPERIOR</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Ensino Superior">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">PROGRAMAS EDUCACIONAIS</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Programas Educacionais">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">ACESSO À INFORMAÇÃO</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Acesso à Informação">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">PARTICIPE</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Participe">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                    <li class="border-t border-gray-600 py-3 flex justify-between items-center">
-                        <span class="text-sm hover:text-gray-300">ASSUNTOS</span>
-                        <span class="footer-expand-btn" aria-label="Expandir seção Assuntos">
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </span>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- Additional Links -->
-            <div class="border-t border-gray-600 pt-4 mt-4">
-                <div class="flex flex-wrap justify-center space-x-6 text-xs">
-                    <a href="#" class="hover:text-gray-300">Órgãos do Governo</a>
-                    <a href="#" class="hover:text-gray-300">Acesso à Informação</a>
-                    <a href="#" class="hover:text-gray-300">Legislação</a>
-                    <a href="#" class="hover:text-gray-300">Acessibilidade</a>
-                </div>
-            </div>
-
-            <!-- Copyright -->
-            <div class="text-center text-xs text-gray-400 mt-6">
-                <p>Todo o conteúdo deste site está publicado sob a licença Creative Commons CC BY ND 3.0 Brasil.</p>
+        <!-- Additional Info -->
+        <div class="mt-6 text-center">
+            <div class="text-[#888] text-[11px] leading-relaxed">
+                Este pagamento é processado de forma segura através da Iron Pay.<br>
+                Seus dados estão protegidos por criptografia de ponta a ponta.
             </div>
         </div>
-    </footer>
+    </div>
 
     <script>
+        let currentPaymentHash = null;
+        let statusCheckInterval = null;
+
         document.addEventListener('DOMContentLoaded', function() {
-            // Load user data from localStorage
-            try {
-                const userData = JSON.parse(localStorage.getItem('userData'));
-                if (userData && userData.DADOS && userData.DADOS.nome) {
-                    // Update header
-                    const firstName = userData.DADOS.nome.split(' ')[0];
-                    const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
-                    document.getElementById('user-menu-text').textContent = formattedName;
-                    
-                    // Update user data display
-                    document.getElementById('user-name').textContent = userData.DADOS.nome;
-                    document.getElementById('user-cpf').textContent = userData.DADOS.cpf;
-                }
-            } catch (error) {
-                console.log('Erro ao carregar dados do usuário:', error);
-            }
+            console.log('Payment page loaded');
+            
+            // Load user data and update display
+            loadUserData();
             
             // Generate PIX automatically when page loads
             generatePix();
         });
-        
+
+        function loadUserData() {
+            try {
+                const userData = JSON.parse(localStorage.getItem('userData'));
+                console.log('User data loaded:', userData);
+                
+                if (userData && userData.DADOS && userData.DADOS.nome) {
+                    const firstName = userData.DADOS.nome.split(' ')[0];
+                    const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+                    document.getElementById('nome-usuario').textContent = `${formattedName.toUpperCase()}, finalize sua inscrição`;
+                }
+            } catch (error) {
+                console.log('Error loading user data:', error);
+            }
+        }
+
         function generatePix() {
-            const loadingContainer = document.getElementById('loading-container');
-            const errorContainer = document.getElementById('error-container');
-            const pixContainer = document.getElementById('pix-container');
+            console.log('Generating PIX payment...');
             
-            // Show loading, hide others
-            loadingContainer.classList.remove('hidden');
-            errorContainer.classList.add('hidden');
-            pixContainer.classList.add('hidden');
+            // Show loading state
+            showLoading();
             
             // Get user data from localStorage
             let userData;
@@ -362,6 +250,8 @@
                 phone: localStorage.getItem('userPhone') || '11999999999'
             };
             
+            console.log('Payment data:', paymentData);
+            
             // Make API call
             fetch('/api/create-pix-payment', {
                 method: 'POST',
@@ -372,78 +262,169 @@
             })
             .then(response => response.json())
             .then(data => {
-                loadingContainer.classList.add('hidden');
+                console.log('PIX payment response:', data);
                 
                 if (data.success) {
-                    // Show PIX data
-                    document.getElementById('pix-code').textContent = data.pixCode;
-                    
-                    if (data.pixQrCode) {
-                        const qrCodeImage = document.getElementById('qr-code-image');
-                        const qrCodePlaceholder = document.getElementById('qr-code-placeholder');
-                        qrCodeImage.src = data.pixQrCode;
-                        qrCodeImage.classList.remove('hidden');
-                        qrCodePlaceholder.classList.add('hidden');
-                    }
-                    
-                    pixContainer.classList.remove('hidden');
+                    currentPaymentHash = data.paymentHash;
+                    showPixPayment(data);
+                    startStatusCheck();
                 } else {
-                    showError(data.error || 'Erro ao gerar PIX');
+                    showError(data.error || 'Erro ao gerar código PIX');
                 }
             })
             .catch(error => {
-                console.error('Erro:', error);
-                loadingContainer.classList.add('hidden');
+                console.error('Error generating PIX:', error);
                 showError('Erro de conexão. Tente novamente.');
             });
         }
-        
-        function showError(message) {
-            document.getElementById('error-message').textContent = message;
-            document.getElementById('error-container').classList.remove('hidden');
+
+        function showLoading() {
+            document.getElementById('loading-container').classList.remove('hidden');
+            document.getElementById('error-container').classList.add('hidden');
+            document.getElementById('qr-section').classList.add('hidden');
+            document.getElementById('pix-code-section').classList.add('hidden');
+            document.getElementById('payment-status').classList.add('hidden');
+            document.getElementById('success-container').classList.add('hidden');
         }
-        
+
+        function showError(message) {
+            document.getElementById('loading-container').classList.add('hidden');
+            document.getElementById('error-container').classList.remove('hidden');
+            document.getElementById('qr-section').classList.add('hidden');
+            document.getElementById('pix-code-section').classList.add('hidden');
+            document.getElementById('payment-status').classList.add('hidden');
+            document.getElementById('success-container').classList.add('hidden');
+            
+            document.getElementById('error-message').textContent = message;
+        }
+
+        function showPixPayment(data) {
+            document.getElementById('loading-container').classList.add('hidden');
+            document.getElementById('error-container').classList.add('hidden');
+            document.getElementById('qr-section').classList.remove('hidden');
+            document.getElementById('pix-code-section').classList.remove('hidden');
+            document.getElementById('payment-status').classList.remove('hidden');
+            document.getElementById('success-container').classList.add('hidden');
+
+            // Set QR Code
+            if (data.pixQrCode) {
+                if (data.pixQrCode.startsWith('data:image')) {
+                    // Base64 image
+                    document.getElementById('qr-code-img').src = data.pixQrCode;
+                } else {
+                    // PIX code - generate QR via API
+                    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=144x144&data=${encodeURIComponent(data.pixQrCode)}`;
+                    document.getElementById('qr-code-img').src = qrApiUrl;
+                }
+            }
+
+            // Set PIX Code
+            if (data.pixCode) {
+                document.getElementById('pix-code').textContent = data.pixCode;
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('loading-container').classList.add('hidden');
+            document.getElementById('error-container').classList.add('hidden');
+            document.getElementById('qr-section').classList.add('hidden');
+            document.getElementById('pix-code-section').classList.add('hidden');
+            document.getElementById('payment-status').classList.add('hidden');
+            document.getElementById('success-container').classList.remove('hidden');
+        }
+
         function copyPixCode() {
             const pixCode = document.getElementById('pix-code').textContent;
             
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(pixCode).then(() => {
-                    showNotification('Código PIX copiado!');
-                }).catch(() => {
-                    fallbackCopy(pixCode);
+                    // Visual feedback
+                    const button = event.target.closest('button');
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check mr-2"></i>Copiado!';
+                    button.classList.add('bg-green-600', 'hover:bg-green-700');
+                    button.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('bg-green-600', 'hover:bg-green-700');
+                        button.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Error copying to clipboard:', err);
+                    fallbackCopyText(pixCode);
                 });
             } else {
-                fallbackCopy(pixCode);
+                fallbackCopyText(pixCode);
             }
         }
-        
-        function fallbackCopy(text) {
+
+        function fallbackCopyText(text) {
             const textArea = document.createElement('textarea');
             textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
             document.body.appendChild(textArea);
+            textArea.focus();
             textArea.select();
+            
             try {
                 document.execCommand('copy');
-                showNotification('Código PIX copiado!');
+                alert('Código PIX copiado!');
             } catch (err) {
-                showNotification('Erro ao copiar código');
+                console.error('Fallback copy failed:', err);
+                alert('Erro ao copiar. Copie manualmente o código PIX.');
             }
+            
             document.body.removeChild(textArea);
         }
-        
-        function showNotification(message) {
-            // Create notification element
-            const notification = document.createElement('div');
-            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50';
-            notification.textContent = message;
+
+        function startStatusCheck() {
+            if (!currentPaymentHash) return;
             
-            document.body.appendChild(notification);
-            
-            // Remove after 3 seconds
-            setTimeout(() => {
-                document.body.removeChild(notification);
-            }, 3000);
+            // Check status every 5 seconds
+            statusCheckInterval = setInterval(() => {
+                checkPaymentStatus();
+            }, 5000);
         }
+
+        function checkPaymentStatus() {
+            if (!currentPaymentHash) return;
+            
+            // This would call a status check endpoint
+            // For now, we'll just simulate checking
+            console.log('Checking payment status for hash:', currentPaymentHash);
+            
+            // In a real implementation, you would call:
+            // fetch(`/api/check-payment-status/${currentPaymentHash}`)
+            //   .then(response => response.json())
+            //   .then(data => {
+            //     if (data.status === 'completed') {
+            //       clearInterval(statusCheckInterval);
+            //       showSuccess();
+            //     }
+            //   });
+        }
+
+        // Save payment data to localStorage for debugging
+        function savePaymentDebugData(data) {
+            const debugData = {
+                timestamp: new Date().toISOString(),
+                paymentHash: data.paymentHash,
+                pixCode: data.pixCode ? data.pixCode.substring(0, 50) + '...' : null
+            };
+            
+            localStorage.setItem('lastPaymentDebug', JSON.stringify(debugData));
+            console.log('Payment debug data saved:', debugData);
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+        });
     </script>
 </body>
 </html>
