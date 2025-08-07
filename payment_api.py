@@ -315,9 +315,10 @@ class IronPaymentAPICompatibility:
         # Criar pagamento
         iron_response = self.iron_pay.create_pix_payment(payment_data)
         
-        # Retornar no formato esperado
+        # Retornar no formato esperado (Iron Pay usa hash, não ID)
         return {
             'id': iron_response.transaction_hash,
+            'hash': iron_response.transaction_hash,  # Iron Pay usa hash
             'pixCode': iron_response.pix_code,
             'pixQrCode': iron_response.pix_qr_code,
             'expiresAt': None,  # Iron Pay não retorna data de expiração específica

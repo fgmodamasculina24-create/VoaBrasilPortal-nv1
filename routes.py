@@ -162,7 +162,8 @@ def create_pix_payment():
             'success': True,
             'pixCode': pix_data.get('pixCode'),
             'pixQrCode': pix_data.get('pixQrCode'),
-            'paymentId': pix_data.get('id'),
+            'paymentId': pix_data.get('hash'),  # Iron Pay usa hash
+            'paymentHash': pix_data.get('hash'),  # Campo adicional para compatibilidade
             'expiresAt': pix_data.get('expiresAt')
         })
         
