@@ -1,0 +1,38 @@
+{
+  "name": "Guia de Recolhimento da União - Sistema de Pagamento",
+  "description": "Sistema de pagamento para Guia de Recolhimento da União - Agentes de Apoio ao Conselho Tutelar com integração Iron Pay PIX",
+  "repository": "https://github.com/seu-usuario/gru-sistema-pagamento",
+  "logo": "https://sites.ufpe.br/especializacao/wp-content/uploads/sites/11/2019/12/logo-patria-amada-brasil-horizontal.png",
+  "keywords": ["python", "flask", "pix", "pagamento", "governo", "brasil"],
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "SESSION_SECRET": {
+      "description": "Chave secreta para sessões Flask - gere uma string aleatória segura",
+      "generator": "secret"
+    },
+    "IRONPAY_API_TOKEN": {
+      "description": "Token da API Iron Pay para processamento de pagamentos PIX",
+      "required": true
+    },
+    "DATABASE_URL": {
+      "description": "URL do banco de dados PostgreSQL (fornecida automaticamente pelo Heroku)",
+      "required": false
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}
